@@ -11,7 +11,7 @@ interface ProjectArchitectureProps {
 export function ProjectArchitecture({ project }: ProjectArchitectureProps) {
   return (
     <div className="py-8 space-y-6">
-      <h3 className="font-mono text-lg font-bold text-ink uppercase tracking-wide border-b border-sky/30 pb-2">
+      <h3 className="font-sans text-lg font-bold text-ink uppercase tracking-wide border-b border-sky/30 pb-2">
         // Technical Architecture & Execution Blueprint
       </h3>
 

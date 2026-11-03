@@ -9,7 +9,7 @@ export default function OpenSourcePage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-8">
       <div className="max-w-3xl space-y-3">
         <SectionLabel number="01">Community &amp; Open Ecosystem</SectionLabel>
-        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight dark:text-dark-text">
+        <h1 className="font-sans text-4xl sm:text-5xl font-bold text-ink tracking-tight dark:text-dark-text">
           Open Source Contributions
         </h1>
         <p className="text-base text-ink/75 font-sans leading-relaxed dark:text-dark-muted">
@@ -25,16 +25,16 @@ export default function OpenSourcePage() {
           >
             <div>
               <div className="flex items-center justify-between border-b border-sky/20 pb-3 mb-3 dark:border-dark-bg">
-              <div className="flex items-center gap-2 text-brand font-mono text-xs font-bold dark:text-dark-accent">
+              <div className="flex items-center gap-2 text-brand font-sans text-xs font-bold dark:text-dark-accent">
                   <GitPullRequest className="h-4 w-4" />
                   <span>{item.role}</span>
                 </div>
-                <span className="font-mono text-[11px] text-ink/60 bg-ice px-2 py-0.5 rounded border border-sky/30 dark:border-slate-600 dark:bg-dark-bg dark:text-dark-muted">
+                <span className="font-sans text-[11px] text-ink/60 bg-ice px-2 py-0.5 rounded border border-sky/30 dark:border-slate-600 dark:bg-dark-bg dark:text-dark-muted">
                   {item.year}
                 </span>
               </div>
 
-              <h3 className="font-serif text-xl font-bold text-ink flex items-center gap-2 dark:text-dark-text">
+              <h3 className="font-sans text-xl font-bold text-ink flex items-center gap-2 dark:text-dark-text">
                 <span>{item.projectName}</span>
                 {item.link && (
                   <a
@@ -66,7 +66,7 @@ export default function OpenSourcePage() {
                         >
                           {contribution.reference}: {contribution.title}
                         </a>
-                        <span className="rounded-full bg-ice px-2 py-0.5 font-mono text-[10px] text-ink/70 dark:bg-dark-bg dark:text-dark-muted">
+                        <span className="rounded-full bg-ice px-2 py-0.5 font-sans text-[10px] text-ink/70 dark:bg-dark-bg dark:text-dark-muted">
                           {contribution.status}
                         </span>
                       </div>
@@ -92,7 +92,7 @@ export default function OpenSourcePage() {
               )}
 
               <div className="mt-4 rounded border border-sky/30 bg-ice/40 p-2.5 text-xs font-sans text-ink/80 dark:border-slate-600 dark:bg-dark-bg dark:text-dark-muted">
-                <strong className="font-mono font-semibold text-brand dark:text-dark-accent">Impact: </strong>
+                <strong className="font-sans font-semibold text-brand dark:text-dark-accent">Impact: </strong>
                 {item.impact}
               </div>
             </div>

@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
-            <p className="font-display text-base font-bold text-ink dark:text-dark-text">
+            <p className="font-sans text-base font-bold text-ink dark:text-dark-text">
               {siteConfig.name}
             </p>
             <p className="font-sans text-xs text-ink/60 dark:text-dark-muted">

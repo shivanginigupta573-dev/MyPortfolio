@@ -174,7 +174,7 @@ export function ProjectDesktopWindow({
     >
       <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-700/80">
         <WindowControls />
-        <span className="min-w-0 flex-1 truncate rounded-md border border-slate-100 bg-slate-50/80 px-3 py-1 text-center font-mono text-[9px] text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+        <span className="min-w-0 flex-1 truncate rounded-md border border-slate-100 bg-slate-50/80 px-3 py-1 text-center font-sans text-[9px] text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
           {project.liveUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
         </span>
         <div aria-hidden="true" className="flex items-center gap-1 text-slate-400">
@@ -189,10 +189,10 @@ export function ProjectDesktopWindow({
       <div className="p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-brand dark:text-dark-accent">
+            <p className="font-sans text-[9px] uppercase tracking-[0.16em] text-brand dark:text-dark-accent">
               0{index + 1} / {project.category}
             </p>
-            <h3 className="mt-1 font-display text-2xl font-semibold text-ink dark:text-dark-text sm:text-[1.7rem]">
+            <h3 className="mt-1 font-sans text-2xl font-semibold text-ink dark:text-dark-text sm:text-[1.7rem]">
               {project.title}
             </h3>
             <p className="mt-1 max-w-xl text-xs leading-relaxed text-ink/70 dark:text-dark-muted sm:text-sm">

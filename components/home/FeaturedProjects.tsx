@@ -29,10 +29,10 @@ export function FeaturedProjects() {
       <div className="relative mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-5 border-b border-sky/30 pb-5 dark:border-dark-surface">
           <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand dark:text-dark-accent">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-brand dark:text-dark-accent">
               Selected work
             </p>
-            <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight text-ink dark:text-dark-text sm:text-5xl">
+            <h2 className="mt-2 font-sans text-4xl font-semibold tracking-tight text-ink dark:text-dark-text sm:text-5xl">
               Projects
             </h2>
           </div>

@@ -8,7 +8,7 @@ export default function ProjectsPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-8">
       <div className="max-w-3xl space-y-3">
         <SectionLabel number="01">All Systems &amp; Software</SectionLabel>
-        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
+        <h1 className="font-sans text-4xl sm:text-5xl font-bold text-ink tracking-tight">
           Engineering Projects
         </h1>
         <p className="text-base text-ink/75 font-sans leading-relaxed">

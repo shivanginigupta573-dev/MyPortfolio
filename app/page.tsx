@@ -4,6 +4,7 @@ import { EngineeringIntro } from "@/components/home/EngineeringIntro";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { OpenSourcePreview } from "@/components/home/OpenSourcePreview";
 import { AssistantPreview } from "@/components/home/AssistantPreview";
+import { ProblemSolving } from "@/components/home/ProblemSolving";
 import { ContactCTA } from "@/components/home/ContactCTA";
 
 export default function HomePage() {
@@ -13,6 +14,7 @@ export default function HomePage() {
       <EngineeringIntro />
       <FeaturedProjects />
       <OpenSourcePreview />
+      <ProblemSolving />
       <AssistantPreview />
       <ContactCTA />
     </div>

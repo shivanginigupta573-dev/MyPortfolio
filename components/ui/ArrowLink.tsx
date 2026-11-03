@@ -21,7 +21,7 @@ export function ArrowLink({
   const Icon = type === "diagonal" ? ArrowUpRight : ArrowRight;
 
   const content = (
-    <span className={cn("group inline-flex items-center gap-1 font-mono text-sm font-semibold text-brand transition-colors hover:text-ink", className)}>
+    <span className={cn("group inline-flex items-center gap-1 font-sans text-sm font-semibold text-brand transition-colors hover:text-ink", className)}>
       <span>{children}</span>
       <Icon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </span>

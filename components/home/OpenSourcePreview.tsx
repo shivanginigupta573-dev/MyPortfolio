@@ -11,10 +11,10 @@ export function OpenSourcePreview() {
       <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand dark:text-dark-accent">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-brand dark:text-dark-accent">
               Open source
             </p>
-            <h2 className="mt-1 font-display text-3xl font-semibold text-ink dark:text-dark-text sm:text-4xl">
+            <h2 className="mt-1 font-sans text-3xl font-semibold text-ink dark:text-dark-text sm:text-4xl">
               Wagtail
             </h2>
             <p className="mt-1 text-sm text-ink/70 dark:text-dark-muted">
@@ -31,7 +31,7 @@ export function OpenSourcePreview() {
               <span className="h-2.5 w-2.5 rounded-full bg-[#f2d28d]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#a8d4bc]" />
             </div>
-            <span className="min-w-0 flex-1 truncate rounded-md border border-slate-100 bg-slate-50/80 px-3 py-1 text-center font-mono text-[9px] text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+            <span className="min-w-0 flex-1 truncate rounded-md border border-slate-100 bg-slate-50/80 px-3 py-1 text-center font-sans text-[9px] text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
               wagtail / bakerydemo
             </span>
             <GitBranch
@@ -43,10 +43,10 @@ export function OpenSourcePreview() {
           <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
             <div className="flex flex-col justify-between gap-5">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-brand dark:text-dark-accent">
+                <p className="font-sans text-[9px] uppercase tracking-[0.16em] text-brand dark:text-dark-accent">
                   {wagtailContribution.role} · {wagtailContribution.year}
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-ink dark:text-dark-text sm:text-3xl">
+                <h3 className="mt-2 font-sans text-2xl font-semibold text-ink dark:text-dark-text sm:text-3xl">
                   {wagtailContribution.projectName}
                 </h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-ink/70 dark:text-dark-muted">
@@ -88,7 +88,7 @@ export function OpenSourcePreview() {
                       rel="noopener noreferrer"
                       className="text-xs font-semibold text-ink hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:text-dark-text dark:hover:text-dark-accent dark:focus-visible:ring-dark-accent"
                     >
-                      <span className="font-mono text-[10px] text-brand dark:text-dark-accent">
+                      <span className="font-sans text-[10px] text-brand dark:text-dark-accent">
                         {record.reference}
                       </span>{" "}
                       {record.title}
@@ -111,7 +111,7 @@ export function OpenSourcePreview() {
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-1 font-mono text-[9px] ${
+                    className={`shrink-0 rounded-full px-2 py-1 font-sans text-[9px] ${
                       record.status === "Merged"
                         ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
                         : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"

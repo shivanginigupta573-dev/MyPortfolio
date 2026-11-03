@@ -154,23 +154,6 @@ export function Navbar() {
             >
               <span className="relative font-display text-[1.55rem] leading-none tracking-tight text-[#173D69] transition-colors duration-300 group-hover:text-blue-600 sm:text-[1.8rem] dark:text-blue-100 dark:group-hover:text-blue-300">
                 Shivangini
-
-                <motion.span
-                  aria-hidden="true"
-                  initial={false}
-                  animate={{
-                    opacity: pathname === "/" ? 1 : 0,
-                    scale: pathname === "/" ? 1 : 0.5,
-                  }}
-                  transition={motionTransition}
-                  className="absolute -right-3 -top-2 text-[11px] text-blue-400"
-                >
-                  ✳
-                </motion.span>
-              </span>
-
-              <span className="hidden text-[10px] text-blue-500/80 sm:inline dark:text-blue-300/70">
-                / dev notes
               </span>
             </Link>
 

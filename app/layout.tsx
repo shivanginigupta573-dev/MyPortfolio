@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Caveat, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -14,15 +14,10 @@ const fontSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const fontDisplay = Caveat({
+const fontDisplay = Patrick_Hand({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-site-display",
-  display: "swap",
-});
-
-const fontMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-site-mono",
   display: "swap",
 });
 
@@ -44,7 +39,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
+      className={`${fontSans.variable} ${fontDisplay.variable}`}
     >
       <body className="min-h-screen bg-canvas font-sans text-ink transition-colors duration-300 dark:bg-dark-bg dark:text-dark-text">
         <ThemeProvider>

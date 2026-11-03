@@ -15,7 +15,7 @@ export function EngineeringIntro() {
           transition={{ duration: 0.4 }}
           className="space-y-4"
         >
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-canvas dark:text-dark-text">
+          <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-canvas dark:text-dark-text">
             How I Approach Building Software
           </h2>
 

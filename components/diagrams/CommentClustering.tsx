@@ -15,10 +15,10 @@ export function CommentClustering() {
   return (
     <div className="rounded-lg border border-sky/40 bg-canvas p-5 shadow-notebook">
       <div className="flex items-center justify-between mb-4 border-b border-sky/20 pb-3">
-        <h5 className="font-mono text-xs font-bold text-ink uppercase tracking-wide">
+        <h5 className="font-sans text-xs font-bold text-ink uppercase tracking-wide">
           // NLP Comment Clustering Pipeline
         </h5>
-        <span className="font-mono text-[11px] text-brand bg-ice px-2 py-0.5 rounded border border-sky/30">
+        <span className="font-sans text-[11px] text-brand bg-ice px-2 py-0.5 rounded border border-sky/30">
           TF-IDF + K-Means
         </span>
       </div>
@@ -28,7 +28,7 @@ export function CommentClustering() {
           <button
             key={cluster.id}
             onClick={() => setSelectedCluster(cluster)}
-            className={`p-3 rounded-md border text-left transition-all font-mono ${
+            className={`p-3 rounded-md border text-left transition-all font-sans ${
               selectedCluster.id === cluster.id
                 ? "border-brand bg-ice/80 shadow-sm"
                 : "border-sky/30 bg-canvas hover:bg-ice/20"
@@ -36,7 +36,7 @@ export function CommentClustering() {
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-ink">{cluster.label}</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand text-canvas font-mono">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand text-canvas font-sans">
                 {cluster.count}
               </span>
             </div>
@@ -51,7 +51,7 @@ export function CommentClustering() {
         ))}
       </div>
 
-      <div className="rounded bg-ice/50 p-3 border border-sky/30 font-mono text-xs text-ink/80 flex items-center justify-between">
+      <div className="rounded bg-ice/50 p-3 border border-sky/30 font-sans text-xs text-ink/80 flex items-center justify-between">
         <span>Selected Cluster Focus: <strong className="text-brand">{selectedCluster.label}</strong></span>
         <span className="text-[11px] text-ink/60">{selectedCluster.count} classified entries</span>
       </div>

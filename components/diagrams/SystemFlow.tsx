@@ -69,7 +69,7 @@ export function SystemFlow() {
         <div>
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-brand" />
-            <h4 className="font-mono text-sm font-bold uppercase tracking-wider text-ink">
+            <h4 className="font-sans text-sm font-bold uppercase tracking-wider text-ink">
               Interactive System Flow Blueprint
             </h4>
           </div>
@@ -81,7 +81,7 @@ export function SystemFlow() {
         <button
           onClick={triggerSimulation}
           disabled={isSimulating}
-          className="inline-flex items-center gap-2 rounded-md bg-ice px-3 py-1.5 font-mono text-xs font-semibold text-ink border border-sky/50 hover:bg-sky/40 transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-md bg-ice px-3 py-1.5 font-sans text-xs font-semibold text-ink border border-sky/50 hover:bg-sky/40 transition-colors disabled:opacity-50"
         >
           <Play className={`h-3.5 w-3.5 fill-brand text-brand ${isSimulating ? "animate-spin" : ""}`} />
           {isSimulating ? "Simulating Execution..." : "Simulate Button Click"}
@@ -111,16 +111,16 @@ export function SystemFlow() {
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-mono text-xs font-bold text-ink/40">0{idx + 1}</span>
+                  <span className="font-sans text-xs font-bold text-ink/40">0{idx + 1}</span>
                 </div>
 
-                <h5 className="font-mono text-sm font-bold text-ink">{step.title}</h5>
+                <h5 className="font-sans text-sm font-bold text-ink">{step.title}</h5>
                 <p className="text-xs text-ink/70 font-sans mt-0.5">{step.subtitle}</p>
 
                 {isActive && (
                   <motion.div
                     layoutId="activeIndicator"
-                    className="mt-3 flex items-center gap-1 font-mono text-[11px] font-semibold text-brand"
+                    className="mt-3 flex items-center gap-1 font-sans text-[11px] font-semibold text-brand"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" /> Active Scope
                   </motion.div>
@@ -149,7 +149,7 @@ export function SystemFlow() {
             className="grid grid-cols-1 gap-4 lg:grid-cols-12"
           >
             <div className="lg:col-span-6">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold text-brand uppercase mb-1">
+              <div className="flex items-center gap-2 font-sans text-xs font-bold text-brand uppercase mb-1">
                 <span>// Deep Dive: {FLOW_STEPS[activeStep].title}</span>
               </div>
               <p className="text-sm font-sans text-ink/90 leading-relaxed">
@@ -158,11 +158,11 @@ export function SystemFlow() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-md border border-sky/40 bg-ink p-3 text-canvas font-mono text-xs overflow-x-auto">
+              <div className="rounded-md border border-sky/40 bg-ink p-3 text-canvas font-sans text-xs overflow-x-auto">
                 <div className="text-[10px] text-sky/60 border-b border-sky/20 pb-1 mb-2">
                   // Sample Execution Spec
                 </div>
-                <pre className="text-sky/90 whitespace-pre-wrap font-mono">
+                <pre className="text-sky/90 whitespace-pre-wrap font-sans">
                   {FLOW_STEPS[activeStep].codeSnippet}
                 </pre>
               </div>

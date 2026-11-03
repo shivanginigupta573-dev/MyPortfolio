@@ -35,10 +35,10 @@ export function SwarmGrid() {
   return (
     <div className="rounded-lg border border-sky/40 bg-canvas p-5 shadow-notebook">
       <div className="flex items-center justify-between mb-4 border-b border-sky/20 pb-3">
-        <h5 className="font-mono text-xs font-bold text-ink uppercase tracking-wide">
+        <h5 className="font-sans text-xs font-bold text-ink uppercase tracking-wide">
           // Multiprocessing Agent Grid State
         </h5>
-        <span className="font-mono text-[11px] text-brand bg-ice px-2 py-0.5 rounded border border-sky/30">
+        <span className="font-sans text-[11px] text-brand bg-ice px-2 py-0.5 rounded border border-sky/30">
           Step: {activeStep}
         </span>
       </div>
@@ -53,7 +53,7 @@ export function SwarmGrid() {
             return (
               <div
                 key={idx}
-                className={`h-8 w-8 rounded flex items-center justify-center font-mono text-[10px] transition-all duration-300 ${
+                className={`h-8 w-8 rounded flex items-center justify-center font-sans text-[10px] transition-all duration-300 ${
                   occupyingAgent
                     ? "bg-brand text-canvas font-bold shadow-sm"
                     : "bg-canvas text-ink/30 hover:bg-ice"
@@ -66,7 +66,7 @@ export function SwarmGrid() {
         </div>
       </div>
 
-      <div className="mt-4 font-mono text-[11px] text-ink/70 flex items-center justify-between border-t border-sky/20 pt-3">
+      <div className="mt-4 font-sans text-[11px] text-ink/70 flex items-center justify-between border-t border-sky/20 pt-3">
         <span>Worker Pool: 3 Python Processes</span>
         <span className="text-brand">Inter-process IPC active</span>
       </div>

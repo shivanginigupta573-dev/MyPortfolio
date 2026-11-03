@@ -30,7 +30,7 @@ export function AssistantPreview() {
             <div className="lg:col-span-6 space-y-4">
               <SectionLabel number="05">Interactive Assistant Preview</SectionLabel>
 
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-4xl font-bold text-ink tracking-tight">
                 Ask My Portfolio
               </h2>
 
@@ -50,7 +50,7 @@ export function AssistantPreview() {
             {/* Right Teaser Demo Box */}
             <div className="lg:col-span-6">
               <div className="rounded-xl border border-sky/40 bg-canvas p-5 shadow-sm space-y-4">
-                <div className="flex items-center justify-between border-b border-sky/20 pb-3 font-mono text-xs">
+                <div className="flex items-center justify-between border-b border-sky/20 pb-3 font-sans text-xs">
                   <div className="flex items-center gap-2 text-brand font-bold">
                     <Bot className="h-4 w-4" />
                     <span>Portfolio AI Context Assistant</span>
@@ -62,13 +62,13 @@ export function AssistantPreview() {
 
                 {/* Sample Prompt Selector */}
                 <div className="space-y-2">
-                  <div className="text-xs font-mono text-ink/70">// Try sample queries:</div>
+                  <div className="text-xs font-sans text-ink/70">// Try sample queries:</div>
                   <div className="flex flex-wrap gap-2">
                     {prompts.map((prompt) => (
                       <button
                         key={prompt}
                         onClick={() => setSelectedPrompt(prompt)}
-                        className={`rounded-md px-3 py-1.5 font-mono text-xs text-left transition-all ${
+                        className={`rounded-md px-3 py-1.5 font-sans text-xs text-left transition-all ${
                           selectedPrompt === prompt
                             ? "bg-brand text-canvas font-medium shadow-sm"
                             : "bg-ice/70 text-ink hover:bg-ice border border-sky/30"
@@ -81,7 +81,7 @@ export function AssistantPreview() {
                 </div>
 
                 {/* Simulated Assistant Answer Box */}
-                <div className="rounded-lg bg-ice/40 p-4 border border-sky/30 font-mono text-xs text-ink/90 space-y-2">
+                <div className="rounded-lg bg-ice/40 p-4 border border-sky/30 font-sans text-xs text-ink/90 space-y-2">
                   <div className="flex items-center gap-1.5 text-brand font-bold text-[11px]">
                     <MessageSquare className="h-3.5 w-3.5" />
                     <span>Query: {selectedPrompt}</span>

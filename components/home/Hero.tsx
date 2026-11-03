@@ -56,10 +56,10 @@ export function Hero() {
           transition={{ duration: 0.85, ease: "easeOut" }}
           className="relative z-20 text-center lg:text-left"
         >
-          <h1 className="font-display text-[4.2rem] leading-[0.9] tracking-[-0.045em] text-[#0D47A1] dark:text-[#EAF2FF] min-[380px]:text-[4.6rem] sm:text-[6rem] md:text-[7rem] lg:text-[6.6rem] xl:text-[7.5rem]">
+          <h1 className="font-sans text-[4.2rem] leading-[0.9] tracking-[-0.045em] text-[#0D47A1] dark:text-[#EAF2FF] min-[380px]:text-[4.6rem] sm:text-[6rem] md:text-[7rem] lg:text-[6.6rem] xl:text-[7.5rem]">
             Hi, I&apos;m
             <br />
-            <span className="text-[#2196F3] dark:text-[#60A5FA]">
+            <span className="font-display text-[#2196F3] dark:text-[#60A5FA]">
               Shivangini.
             </span>
           </h1>

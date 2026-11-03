@@ -25,7 +25,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         {/* Project Title */}
-        <h3 className="font-display text-2xl font-bold text-ink dark:text-dark-text group-hover:text-brand dark:group-hover:text-dark-accent transition-colors">
+        <h3 className="font-sans text-2xl font-bold text-ink dark:text-dark-text group-hover:text-brand dark:group-hover:text-dark-accent transition-colors">
           {isExternal ? (
             <a href={href} target="_blank" rel="noopener noreferrer">
               {project.title}

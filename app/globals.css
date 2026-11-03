@@ -21,7 +21,6 @@
 
   --font-sans: var(--font-site-sans), Arial, sans-serif;
   --font-display: var(--font-site-display), cursive;
-  --font-mono: var(--font-site-mono), monospace;
 }
 
 :root {
@@ -114,9 +113,6 @@ html.dark body::before {
   font-family: var(--font-site-display), cursive;
 }
 
-.font-mono {
-  font-family: var(--font-site-mono), monospace;
-}
 
 ::selection {
   background: rgba(144, 202, 249, 0.55);
