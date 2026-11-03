@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PaperTexture } from "@/components/illustrations/PaperTexture";
+import { siteConfig, siteUrl } from "@/data/site";
 
 const fontSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -22,12 +23,29 @@ const fontDisplay = Patrick_Hand({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Shivangini | CS Student at NIT Durgapur",
     template: "%s | Shivangini",
   },
-  description:
-    "Shivangini's portfolio — Computer Science undergraduate at NIT Durgapur, exploring software engineering, open source, and thoughtful ways to build.",
+  description: siteConfig.bio,
+  openGraph: {
+    title: siteConfig.title,
+    description: siteConfig.bio,
+    url: siteUrl,
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: siteConfig.title,
+    description: siteConfig.bio,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

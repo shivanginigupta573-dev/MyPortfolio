@@ -24,10 +24,10 @@ export const siteConfig: SiteConfig = {
     "I like understanding how things work before I improve them."
   ),
   location: publicEnv("NEXT_PUBLIC_SITE_LOCATION", "India"),
-  email: "shivanginigupta573@gmail.com",
+  email: publicEnv("NEXT_PUBLIC_SITE_EMAIL", "shivanginigupta573@gmail.com"),
   socials: {
-    github: "https://github.com/shivanginigupta573-dev",
-    linkedin: "https://www.linkedin.com/in/shivangini-gupta-nitd/",
+    github: publicEnv("NEXT_PUBLIC_SITE_GITHUB", "https://github.com/shivanginigupta573-dev"),
+    linkedin: publicEnv("NEXT_PUBLIC_SITE_LINKEDIN", "https://www.linkedin.com/in/shivangini-gupta-nitd/"),
     leetcode: "https://leetcode.com/u/Shivangini_108/",
     ...(publicEnv("NEXT_PUBLIC_SITE_TWITTER")
       ? { twitter: publicEnv("NEXT_PUBLIC_SITE_TWITTER") }
