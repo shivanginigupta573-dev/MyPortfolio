@@ -28,6 +28,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],
         display: ["var(--font-display)", "cursive"],
+        signature: ["var(--font-signature)", "cursive"],
       },
       boxShadow: {
         soft: "0 10px 30px -5px rgba(13, 71, 161, 0.05), 0 0 0 1px rgba(144, 202, 249, 0.2)",

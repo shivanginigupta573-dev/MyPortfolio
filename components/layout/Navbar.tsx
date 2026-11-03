@@ -146,15 +146,62 @@ export function Navbar() {
 
           <div className="flex min-h-[72px] items-center justify-between gap-1.5 px-4 py-3 md:gap-2 lg:gap-3 sm:px-6 lg:px-8">
 
-            {/* Handwritten wordmark */}
+            {/* Signature wordmark */}
             <Link
               href="/"
-              aria-label="Shivangini Gupta — Home"
-              className="group relative flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              aria-label="Shivangini — Home"
+              className="signature-logo group relative flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
-              <span className="relative font-display text-[1.55rem] leading-none tracking-tight text-[#173D69] transition-colors duration-300 group-hover:text-blue-600 sm:text-[1.8rem] dark:text-blue-100 dark:group-hover:text-blue-300">
-                Shivangini
-              </span>
+              <svg
+                viewBox="0 0 230 64"
+                role="img"
+                aria-label="Shivangini"
+                className="h-[44px] w-[158px] overflow-visible sm:h-[48px] sm:w-[172px]"
+              >
+                <text
+                  x="-1"
+                  y="43"
+                  textLength="174"
+                  lengthAdjust="spacingAndGlyphs"
+                  className="signature-word"
+                  style={{ fontFamily: "var(--font-site-signature), cursive" }}
+                >
+                  Shivangini
+                </text>
+
+                <path
+                  className="signature-flourish"
+                  d="M132 50 C150 57, 174 52, 184 43 C192 36, 199 39, 203 44"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+
+                <g className="signature-butterfly">
+                  <path
+                    className="butterfly-wing left-wing"
+                    d="M199 34 C190 26, 185 17, 193 12 C201 9, 205 23, 202 32"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    className="butterfly-wing right-wing"
+                    d="M203 32 C208 22, 218 18, 222 23 C226 29, 215 37, 207 36"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    className="butterfly-detail"
+                    d="M202 33 C200 39, 202 43, 207 47 M202 34 C207 31, 211 29, 214 26"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                </g>
+
+                <path className="signature-sparkle sparkle-one" d="M220 10 C220 14, 222 16, 226 16 C222 16, 220 18, 220 22 C220 18, 218 16, 214 16 C218 16, 220 14, 220 10Z" />
+                <path className="signature-sparkle sparkle-two" d="M226 44 C226 47, 227.5 48.5, 230 48.5 C227.5 48.5, 226 50, 226 52.5 C226 50, 224.5 48.5, 222 48.5 C224.5 48.5, 226 47, 226 44Z" />
+              </svg>
             </Link>
 
             {/* Desktop navigation */}

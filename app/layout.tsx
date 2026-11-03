@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
+import { Allura, Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -19,6 +19,13 @@ const fontDisplay = Patrick_Hand({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-site-display",
+  display: "swap",
+});
+
+const fontSignature = Allura({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-site-signature",
   display: "swap",
 });
 
@@ -57,7 +64,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontSans.variable} ${fontDisplay.variable}`}
+      className={`${fontSans.variable} ${fontDisplay.variable} ${fontSignature.variable}`}
     >
       <body className="min-h-screen bg-canvas font-sans text-ink transition-colors duration-300 dark:bg-dark-bg dark:text-dark-text">
         <ThemeProvider>

@@ -21,6 +21,7 @@
 
   --font-sans: var(--font-site-sans), Arial, sans-serif;
   --font-display: var(--font-site-display), cursive;
+  --font-signature: var(--font-site-signature), cursive;
 }
 
 :root {
@@ -113,6 +114,98 @@ html.dark body::before {
   font-family: var(--font-site-display), cursive;
 }
 
+.signature-word {
+  fill: #0D47A1;
+  font-size: 43px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+html.dark .signature-word {
+  fill: #EAF2FF;
+}
+
+.signature-flourish,
+.butterfly-wing,
+.butterfly-detail {
+  stroke: #2196F3;
+  stroke-width: 1.35;
+}
+
+.signature-flourish {
+  opacity: 0.82;
+  transition: stroke 300ms ease, opacity 300ms ease;
+}
+
+.signature-sparkle {
+  fill: #90CAF9;
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: signature-sparkle 4s ease-in-out infinite;
+}
+
+.sparkle-two {
+  animation-delay: 1.8s;
+}
+
+.signature-butterfly {
+  transform-box: fill-box;
+  transform-origin: 70% 55%;
+  animation: signature-butterfly-float 5s ease-in-out infinite;
+}
+
+.signature-butterfly .left-wing {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: signature-wing-left 1.8s ease-in-out infinite;
+}
+
+.signature-butterfly .right-wing {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: signature-wing-right 1.8s ease-in-out infinite;
+}
+
+.signature-logo:hover .signature-flourish {
+  opacity: 1;
+  stroke: #90CAF9;
+}
+
+.signature-logo:hover .signature-butterfly {
+  animation-duration: 2.6s;
+}
+
+html.dark .signature-flourish,
+html.dark .butterfly-wing,
+html.dark .butterfly-detail {
+  stroke: #60A5FA;
+}
+
+html.dark .signature-sparkle {
+  fill: #90CAF9;
+}
+
+@keyframes signature-butterfly-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes signature-wing-left {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.72); }
+}
+
+@keyframes signature-wing-right {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.72); }
+}
+
+@keyframes signature-sparkle {
+  0%, 70%, 100% { opacity: 0.15; transform: scale(0.72); }
+  78% { opacity: 1; transform: scale(1); }
+  86% { opacity: 0.65; transform: scale(0.88); }
+}
 
 ::selection {
   background: rgba(144, 202, 249, 0.55);
@@ -125,6 +218,13 @@ html.dark ::selection {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .signature-butterfly,
+  .signature-butterfly .left-wing,
+  .signature-butterfly .right-wing,
+  .signature-sparkle {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
