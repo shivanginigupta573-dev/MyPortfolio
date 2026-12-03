@@ -18,6 +18,10 @@ For web development, she works with Next.js, React, Django, Django REST Framewor
 
 Project work also includes sentence embeddings and clustering for natural language processing, plus Python multiprocessing for a multi-agent exploration simulation. These are project areas rather than claims of professional specialization.
 
+## Selected Projects
+
+CommonRoom is a campus marketplace with listings and real-time messaging. CommentLens is a YouTube-comment clustering project.
+
 ## Contact and Links
 
 The portfolio lists Shivangini's location as India. For professional inquiries, use the email address published in the site configuration: shivanginigupta573@gmail.com.

@@ -1,25 +1,28 @@
 ---
 source: data/experience.ts; data/skills.ts
-topic: experience, academic and open-source work
+topic: academic experience, open-source profile, and project experience
 route: /about
 ---
 
-## Software Engineering Student and Builder
+## Academic and Project-Based Experience
 
-Shivangini's portfolio describes her current experience as **Software Engineering Student & Builder** with **Academic & Open Source**, in India, from **2022 to present**. This is presented as academic and project-based experience, not as employment at a named company.
+Shivangini's portfolio describes her current experience as **Software Engineering Student & Builder** with **Academic & Open Source**, in India, from **2022 to present**. This is academic and project-based experience, not employment at a named company.
 
-Her work includes building full-stack web applications with Next.js, React, and Django REST Framework. She is also exploring natural language processing pipelines and multiprocessing approaches for multi-agent systems in Python.
+The experience entry lists work with Next.js, React, Django REST Framework, Python, TypeScript, and PostgreSQL. It also lists exploration of natural language processing pipelines and multi-agent multiprocessing approaches.
 
 ## Open-Source Contributions
 
-The portfolio identifies contributions to open-source software, including Wagtail CMS and community tooling. No specific contribution dates, issue numbers, or merged changes are listed in the portfolio data, so those details should not be inferred.
+The portfolio identifies contributions to open-source software, including Wagtail CMS and community tooling. No specific contribution dates, issue numbers, repository links, or merged changes are listed in the portfolio data.
 
 ## Technologies and Foundations
 
-Technologies listed alongside this experience are Python, TypeScript, Next.js, Django REST Framework, and PostgreSQL. Her broader skills inventory also includes C++, Java, JavaScript, React, Django, SQL, REST APIs, Git, GitHub, and Postman.
+Technologies listed in the experience entry are Python, TypeScript, Next.js, Django REST Framework, and PostgreSQL. The broader skills inventory includes C++, Java, JavaScript, SQL, React, Django, Tailwind CSS, REST APIs, Git, GitHub, Postman, Vercel, and Render.
 
-Relevant computer science foundations listed on the about page are data structures and algorithms, object-oriented programming, database management systems, and operating systems.
+Listed computer science foundations include data structures and algorithms, object-oriented programming, database management systems, and operating systems.
 
-## Representative Project Work
+## Selected Project Experience
 
-Her portfolio projects demonstrate full-stack development, NLP, and distributed-computing interests. CommonRoom is a campus marketplace built with a Next.js frontend and Django REST Framework backend. CommentLens applies text processing, sentence embeddings, UMAP, and HDBSCAN to YouTube comments. Swarm Grid explores concurrent multi-agent traversal using Python multiprocessing.
+Selected project experience includes:
+
+- CommonRoom is a campus marketplace and real-time messaging project using Next.js, Django REST Framework, PostgreSQL, Django Channels, WebSockets, and Cloudinary.
+- CommentLens is a YouTube-comment analysis project using Python, Sentence Transformers, UMAP, HDBSCAN, Django REST Framework, React, and Vite.
