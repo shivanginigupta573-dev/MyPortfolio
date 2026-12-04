@@ -1,0 +1,989 @@
+{
+  "schemaVersion": 1,
+  "sourceCount": 5,
+  "chunkCount": 50,
+  "chunks": [
+    {
+      "id": "data-knowledge-about-be66a73a4ce07fc5",
+      "text": "## Profile\n\nShivangini is an undergraduate Computer Science student at the National Institute of Technology Durgapur (NIT Durgapur), based in India. She builds full-stack web applications and explores software engineering, natural language processing, and systems-oriented projects through academic and open-source work.\n\nHer stated engineering philosophy is to understand how a system works before improving it. Her portfolio emphasizes readable code, clear API boundaries, and thorough testing of internal logic.",
+      "metadata": {
+        "source": "data/knowledge/about.md",
+        "project": null,
+        "topic": "profile, education, technical skills, and contact",
+        "route": "/about",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/skills.ts"
+        ],
+        "section": "Profile",
+        "headingPath": [
+          "Profile"
+        ],
+        "chunkIndex": 0
+      }
+    },
+    {
+      "id": "data-knowledge-about-8c6b23768030d25b",
+      "text": "## Technical Focus\n\nHer listed programming languages are C++, Python, Java, JavaScript, and SQL. Her computer science foundations include data structures and algorithms, object-oriented programming, database management systems, and operating systems.\n\nFor web development, she works with Next.js, React, Django, Django REST Framework, Tailwind CSS, and REST APIs. Her listed tools and platforms include Git, GitHub, PostgreSQL, Postman, Vercel, and Render.\n\nProject work also includes sentence embeddings and clustering for natural language processing, plus Python multiprocessing for a multi-agent exploration simulation. These are project areas rather than claims of professional specialization.",
+      "metadata": {
+        "source": "data/knowledge/about.md",
+        "project": null,
+        "topic": "profile, education, technical skills, and contact",
+        "route": "/about",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/skills.ts"
+        ],
+        "section": "Technical Focus",
+        "headingPath": [
+          "Technical Focus"
+        ],
+        "chunkIndex": 1
+      }
+    },
+    {
+      "id": "data-knowledge-about-ea516709365d9212",
+      "text": "## Selected Projects\n\nCommonRoom is a campus marketplace with listings and real-time messaging. CommentLens is a YouTube-comment clustering project.",
+      "metadata": {
+        "source": "data/knowledge/about.md",
+        "project": null,
+        "topic": "profile, education, technical skills, and contact",
+        "route": "/about",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/skills.ts"
+        ],
+        "section": "Selected Projects",
+        "headingPath": [
+          "Selected Projects"
+        ],
+        "chunkIndex": 2
+      }
+    },
+    {
+      "id": "data-knowledge-about-3e56cfc0dfdca722",
+      "text": "## Contact and Links\n\nThe portfolio lists Shivangini's location as India. For professional inquiries, use the email address published in the site configuration: shivanginigupta573@gmail.com.\n\nPublic profiles:\n\n- GitHub: https://github.com/shivanginigupta573-dev\n- LinkedIn: https://www.linkedin.com/in/shivangini-gupta-nitd/\n- LeetCode: https://leetcode.com/u/Shivangini_108/",
+      "metadata": {
+        "source": "data/knowledge/about.md",
+        "project": null,
+        "topic": "profile, education, technical skills, and contact",
+        "route": "/about",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/skills.ts"
+        ],
+        "section": "Contact and Links",
+        "headingPath": [
+          "Contact and Links"
+        ],
+        "chunkIndex": 3
+      }
+    },
+    {
+      "id": "data-knowledge-about-2efcab634a6fb6cf",
+      "text": "## Portfolio Navigation\n\nThe about page is available at `/about`. Project listings are available at `/projects`, with the CommonRoom case study at `/projects/commonroom`. The portfolio's interactive question page is `/ask`; the page currently describes RAG assistant integration as planned.",
+      "metadata": {
+        "source": "data/knowledge/about.md",
+        "project": null,
+        "topic": "profile, education, technical skills, and contact",
+        "route": "/about",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/skills.ts"
+        ],
+        "section": "Portfolio Navigation",
+        "headingPath": [
+          "Portfolio Navigation"
+        ],
+        "chunkIndex": 4
+      }
+    },
+    {
+      "id": "data-knowledge-experience-1142369c95ce2a2b",
+      "text": "## Academic and Project-Based Experience\n\nShivangini's portfolio describes her current experience as **Software Engineering Student & Builder** with **Academic & Open Source**, in India, from **2022 to present**. This is academic and project-based experience, not employment at a named company.\n\nThe experience entry lists work with Next.js, React, Django REST Framework, Python, TypeScript, and PostgreSQL. It also lists exploration of natural language processing pipelines and multi-agent multiprocessing approaches.",
+      "metadata": {
+        "source": "data/knowledge/experience.md",
+        "project": null,
+        "topic": "academic experience, open-source profile, and project experience",
+        "route": "/about",
+        "sourceReferences": [
+          "data/experience.ts",
+          "data/skills.ts"
+        ],
+        "section": "Academic and Project-Based Experience",
+        "headingPath": [
+          "Academic and Project-Based Experience"
+        ],
+        "chunkIndex": 0
+      }
+    },
+    {
+      "id": "data-knowledge-experience-61d98d15b5b658fb",
+      "text": "## Open-Source Contributions\n\nThe portfolio identifies contributions to open-source software, including Wagtail CMS and community tooling. No specific contribution dates, issue numbers, repository links, or merged changes are listed in the portfolio data.",
+      "metadata": {
+        "source": "data/knowledge/experience.md",
+        "project": null,
+        "topic": "academic experience, open-source profile, and project experience",
+        "route": "/about",
+        "sourceReferences": [
+          "data/experience.ts",
+          "data/skills.ts"
+        ],
+        "section": "Open-Source Contributions",
+        "headingPath": [
+          "Open-Source Contributions"
+        ],
+        "chunkIndex": 1
+      }
+    },
+    {
+      "id": "data-knowledge-experience-4d9d386a84df074b",
+      "text": "## Technologies and Foundations\n\nTechnologies listed in the experience entry are Python, TypeScript, Next.js, Django REST Framework, and PostgreSQL. The broader skills inventory includes C++, Java, JavaScript, SQL, React, Django, Tailwind CSS, REST APIs, Git, GitHub, Postman, Vercel, and Render.\n\nListed computer science foundations include data structures and algorithms, object-oriented programming, database management systems, and operating systems.",
+      "metadata": {
+        "source": "data/knowledge/experience.md",
+        "project": null,
+        "topic": "academic experience, open-source profile, and project experience",
+        "route": "/about",
+        "sourceReferences": [
+          "data/experience.ts",
+          "data/skills.ts"
+        ],
+        "section": "Technologies and Foundations",
+        "headingPath": [
+          "Technologies and Foundations"
+        ],
+        "chunkIndex": 2
+      }
+    },
+    {
+      "id": "data-knowledge-experience-78096e15623033af",
+      "text": "## Selected Project Experience\n\nSelected project experience includes:\n\n- CommonRoom is a campus marketplace and real-time messaging project using Next.js, Django REST Framework, PostgreSQL, Django Channels, WebSockets, and Cloudinary.\n- CommentLens is a YouTube-comment analysis project using Python, Sentence Transformers, UMAP, HDBSCAN, Django REST Framework, React, and Vite.",
+      "metadata": {
+        "source": "data/knowledge/experience.md",
+        "project": null,
+        "topic": "academic experience, open-source profile, and project experience",
+        "route": "/about",
+        "sourceReferences": [
+          "data/experience.ts",
+          "data/skills.ts"
+        ],
+        "section": "Selected Project Experience",
+        "headingPath": [
+          "Selected Project Experience"
+        ],
+        "chunkIndex": 3
+      }
+    },
+    {
+      "id": "data-knowledge-faq-9c92dac23ee88540",
+      "text": "## What is Shivangini studying?\n\nShivangini is an undergraduate Computer Science student at NIT Durgapur. Her portfolio lists academic and open-source software engineering work from 2022 to present.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "What is Shivangini studying?",
+        "headingPath": [
+          "What is Shivangini studying?"
+        ],
+        "chunkIndex": 0
+      }
+    },
+    {
+      "id": "data-knowledge-faq-43fe990a0127c61a",
+      "text": "## What kinds of roles or work interest her?\n\nThe portfolio demonstrates full-stack web development, natural language processing, and systems-oriented project work. It does not specify a target job title or availability; ask her directly about role preferences and timing.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "What kinds of roles or work interest her?",
+        "headingPath": [
+          "What kinds of roles or work interest her?"
+        ],
+        "chunkIndex": 1
+      }
+    },
+    {
+      "id": "data-knowledge-faq-2b52161d71c9bee8",
+      "text": "## What technologies does she use?\n\nHer listed skills include C++, Python, Java, JavaScript, SQL, Next.js, React, Django, Django REST Framework, Tailwind CSS, PostgreSQL, and REST APIs. Project-specific technologies include Sentence Transformers, UMAP, HDBSCAN, Django Channels, and WebSockets.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "What technologies does she use?",
+        "headingPath": [
+          "What technologies does she use?"
+        ],
+        "chunkIndex": 2
+      }
+    },
+    {
+      "id": "data-knowledge-faq-351df7497f52dea2",
+      "text": "## What is CommonRoom?\n\nCommonRoom is a campus marketplace for selling, renting, borrowing, or giving away items. It includes listings, favourites, and conversations associated with listings. The project uses a Next.js frontend and Django REST Framework backend with PostgreSQL, Django Channels, WebSockets, Cloudinary, and JWT authentication.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "What is CommonRoom?",
+        "headingPath": [
+          "What is CommonRoom?"
+        ],
+        "chunkIndex": 3
+      }
+    },
+    {
+      "id": "data-knowledge-faq-520a747b42bc53c5",
+      "text": "## How does CommonRoom handle listings and favourites?\n\nUsers can create listings and retrieve, edit, or delete their own listings. Listings support category filtering, title search, and pagination at nine listings per page. Users can favourite listings and view their own listings and favourites.\n\nThe favourite serializer precomputes a set of favourite listing IDs instead of querying favourites separately for each listing in the listing-list endpoint.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "How does CommonRoom handle listings and favourites?",
+        "headingPath": [
+          "How does CommonRoom handle listings and favourites?"
+        ],
+        "chunkIndex": 4
+      }
+    },
+    {
+      "id": "data-knowledge-faq-c220272cc422da14",
+      "text": "## How does CommonRoom's real-time chat work?\n\nConversations are associated with listings and contain participants and messages. A Django Channels WebSocket consumer validates the access JWT and verifies that the connecting user is a participant in the conversation.\n\nAfter authentication and participant checks, messages are saved to the database and broadcast to the conversation's channel group. REST endpoints are used for conversation access and message history.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "How does CommonRoom's real-time chat work?",
+        "headingPath": [
+          "How does CommonRoom's real-time chat work?"
+        ],
+        "chunkIndex": 5
+      }
+    },
+    {
+      "id": "data-knowledge-faq-0a6a1759a77226b0",
+      "text": "## How does CommonRoom handle authentication?\n\nThe frontend Axios client attaches JWT access tokens to requests. If a 401 response is received, it attempts to refresh the access token and retry the request.\n\nThe refresh attempt is implemented as a retry after a 401 response and may not succeed in every scenario. Some listing endpoints allow anonymous access. The implementation does not establish role-based access control.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "How does CommonRoom handle authentication?",
+        "headingPath": [
+          "How does CommonRoom handle authentication?"
+        ],
+        "chunkIndex": 6
+      }
+    },
+    {
+      "id": "data-knowledge-faq-4f578130ed4c943f",
+      "text": "## What is CommentLens?\n\nCommentLens is a Python, Django REST, React, and Vite project that analyses YouTube comments to identify recurring discussion themes. It uses the YouTube Data API, Sentence Transformers, UMAP, and HDBSCAN.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "What is CommentLens?",
+        "headingPath": [
+          "What is CommentLens?"
+        ],
+        "chunkIndex": 7
+      }
+    },
+    {
+      "id": "data-knowledge-faq-c782d3415f620039",
+      "text": "## How does CommentLens identify discussion themes?\n\nCommentLens fetches top-level YouTube comments, cleans and filters them, generates sentence embeddings with `all-MiniLM-L6-v2`, reduces dimensions with UMAP, and clusters the comments with HDBSCAN. Cosine similarity to cluster centroids selects representative comments. Simple frequent-word heuristics generate topic labels.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "How does CommentLens identify discussion themes?",
+        "headingPath": [
+          "How does CommentLens identify discussion themes?"
+        ],
+        "chunkIndex": 8
+      }
+    },
+    {
+      "id": "data-knowledge-faq-9c7e838e2929d2e4",
+      "text": "## Does CommentLens perform sentiment analysis?\n\nNo. CommentLens performs semantic clustering of comments. It does not implement a dedicated sentiment classifier or claim to measure sentiment.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "Does CommentLens perform sentiment analysis?",
+        "headingPath": [
+          "Does CommentLens perform sentiment analysis?"
+        ],
+        "chunkIndex": 9
+      }
+    },
+    {
+      "id": "data-knowledge-faq-d04479fd87cf7d79",
+      "text": "## How many comments can CommentLens currently analyse?\n\nThe API fetches a maximum of 50 comments per analysis. It rejects videos with fewer than 10 fetched comments and rejects an analysis if fewer than 5 comments remain after cleaning.\n\nThe live frontend may display a `100+ Comments analysed` statistic, but the current backend limit does not support that claim.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "How many comments can CommentLens currently analyse?",
+        "headingPath": [
+          "How many comments can CommentLens currently analyse?"
+        ],
+        "chunkIndex": 10
+      }
+    },
+    {
+      "id": "data-knowledge-faq-a7f74637de228029",
+      "text": "## Which technologies have been used in these projects?\n\nCommonRoom uses Next.js, Django REST Framework, PostgreSQL, Django Channels, WebSockets, Cloudinary, and JWT authentication. CommentLens uses Python, Django REST Framework, React, Vite, the YouTube Data API, Sentence Transformers, UMAP, and HDBSCAN.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "Which technologies have been used in these projects?",
+        "headingPath": [
+          "Which technologies have been used in these projects?"
+        ],
+        "chunkIndex": 11
+      }
+    },
+    {
+      "id": "data-knowledge-faq-46380827a632e3ee",
+      "text": "## Has she worked on NLP or machine learning projects?\n\nCommentLens applies comment cleaning, sentence embeddings, UMAP, HDBSCAN, representative-comment selection, and simple frequency-based topic labelling.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "Has she worked on NLP or machine learning projects?",
+        "headingPath": [
+          "Has she worked on NLP or machine learning projects?"
+        ],
+        "chunkIndex": 12
+      }
+    },
+    {
+      "id": "data-knowledge-faq-6cfdf7766c5a2e18",
+      "text": "## Does she have open-source experience?\n\nThe portfolio says she contributes to open-source software, including Wagtail CMS and community tooling. It does not provide verified contribution records or metrics.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "Does she have open-source experience?",
+        "headingPath": [
+          "Does she have open-source experience?"
+        ],
+        "chunkIndex": 13
+      }
+    },
+    {
+      "id": "data-knowledge-faq-3103b3fbf81cc3a4",
+      "text": "## How can a recruiter contact her?\n\nUse the email published on the portfolio: shivanginigupta573@gmail.com. Her public profiles are GitHub at https://github.com/shivanginigupta573-dev and LinkedIn at https://www.linkedin.com/in/shivangini-gupta-nitd/.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "How can a recruiter contact her?",
+        "headingPath": [
+          "How can a recruiter contact her?"
+        ],
+        "chunkIndex": 14
+      }
+    },
+    {
+      "id": "data-knowledge-faq-1bb43e25f8a629aa",
+      "text": "## Is the portfolio chatbot already available?\n\nThe `/ask` page presents an interactive portfolio query interface and says RAG assistant integration is planned. Do not imply that a grounded AI chatbot is already running.",
+      "metadata": {
+        "source": "data/knowledge/faq.md",
+        "project": null,
+        "topic": "frequently asked questions about the profile and documented projects",
+        "route": "/ask",
+        "sourceReferences": [
+          "data/site.ts",
+          "data/experience.ts",
+          "data/projects.ts",
+          "data/skills.ts"
+        ],
+        "section": "Is the portfolio chatbot already available?",
+        "headingPath": [
+          "Is the portfolio chatbot already available?"
+        ],
+        "chunkIndex": 15
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-e6aaec6e379f53f1",
+      "text": "## Overview\n\nCommentLens analyses YouTube comments to identify recurring discussion themes. It combines comment collection, text cleaning, sentence embeddings, dimensionality reduction, clustering, representative-comment selection, and simple topic labelling.\n\nThe portfolio categorizes CommentLens as NLP / Data Science and identifies it as a Python NLP pipeline with a React and Vite frontend and Django REST Framework API.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Overview",
+        "headingPath": [
+          "Overview"
+        ],
+        "chunkIndex": 0
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-e242bceb717d2dc0",
+      "text": "## Problem Being Addressed\n\nThe project processes a collection of YouTube comments and groups similar comments into themes so that recurring topics can be reviewed as clusters. It does not provide a dedicated sentiment-analysis classifier.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Problem Being Addressed",
+        "headingPath": [
+          "Problem Being Addressed"
+        ],
+        "chunkIndex": 1
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-9ca8aa98e7d9013a",
+      "text": "## Input and Output\n\nThe API fetches YouTube video metadata and top-level comments using the YouTube Data API.\n\nThe output is a set of labelled comment clusters returned through a Django REST API. Each cluster contains project-generated theme information, representative comments, and a project-defined impact score.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Input and Output",
+        "headingPath": [
+          "Input and Output"
+        ],
+        "chunkIndex": 2
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-2dccd83c82e46108",
+      "text": "## Technology Stack\n\n- Python\n- Django REST Framework\n- React\n- Vite\n- YouTube Data API\n- Sentence Transformers\n- UMAP\n- HDBSCAN\n\nThe sentence embedding model used by the pipeline is `all-MiniLM-L6-v2`.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Technology Stack",
+        "headingPath": [
+          "Technology Stack"
+        ],
+        "chunkIndex": 3
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-bde48f5d570fcfec",
+      "text": "## End-to-End Processing Pipeline\n\n1. Fetch YouTube video metadata and top-level comments through the YouTube Data API.\n2. Clean comments by removing selected spam patterns, HTML tags, URLs, punctuation, and short comments.\n3. Filter comments using an ASCII-character ratio threshold.\n4. Generate sentence embeddings with `all-MiniLM-L6-v2`.\n5. Reduce embedding dimensions with UMAP.\n6. Discover comment clusters with HDBSCAN.\n7. Select representative comments by cosine similarity to cluster centroids.\n8. Generate topic labels from frequent words using simple heuristics.\n9. Calculate a cluster impact score from cluster size and average likes.\n10. Return labelled clusters through the Django REST API.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "End-to-End Processing Pipeline",
+        "headingPath": [
+          "End-to-End Processing Pipeline"
+        ],
+        "chunkIndex": 4
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-29434f844e2999e6",
+      "text": "## Comment Cleaning and Filtering\n\nThe cleaner removes selected spam patterns, HTML tags, URLs, punctuation, and short comments. It also applies an ASCII-character ratio threshold.\n\nThis filtering can reduce representation of non-English comments because low-ASCII-ratio text is filtered.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Comment Cleaning and Filtering",
+        "headingPath": [
+          "Comment Cleaning and Filtering"
+        ],
+        "chunkIndex": 5
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-e13c74a0c33cd330",
+      "text": "## Embedding Model\n\nSentence Transformers generates embeddings with `all-MiniLM-L6-v2`. The embeddings represent sentence meaning numerically so that similar comments can be compared and clustered.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Embedding Model",
+        "headingPath": [
+          "Embedding Model"
+        ],
+        "chunkIndex": 6
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-ca2e3c9d33513a33",
+      "text": "## UMAP and HDBSCAN\n\nUMAP reduces the dimensionality of the sentence embeddings before clustering. HDBSCAN is then used to discover clusters in the reduced representation.\n\nUMAP and HDBSCAN are clustering methods, not supervised machine-learning training or sentiment classification.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "UMAP and HDBSCAN",
+        "headingPath": [
+          "UMAP and HDBSCAN"
+        ],
+        "chunkIndex": 7
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-4edd5bd9936963d8",
+      "text": "## Representative Comments\n\nRepresentative comments are selected based on cosine similarity to each cluster centroid. These examples are intended to summarize the comments grouped into a cluster.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Representative Comments",
+        "headingPath": [
+          "Representative Comments"
+        ],
+        "chunkIndex": 8
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-ee232ea28b9cc10b",
+      "text": "## Cluster Labelling and Ranking\n\nSimple topic labels are generated from frequent words using word-frequency and heuristic methods. They are not generated by a large language model.\n\nA cluster impact score is calculated using cluster size and average likes. It is a project-defined heuristic, not a validated measure of audience importance or real-world impact.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Cluster Labelling and Ranking",
+        "headingPath": [
+          "Cluster Labelling and Ranking"
+        ],
+        "chunkIndex": 9
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-b086e31eca024ed0",
+      "text": "## API Flow\n\nThe React and Vite frontend communicates with a Django REST API. The API triggers or performs the YouTube comment analysis and returns labelled clusters for display.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "API Flow",
+        "headingPath": [
+          "API Flow"
+        ],
+        "chunkIndex": 10
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-df264cdbfddcd69d",
+      "text": "## Limitations and Trade-offs\n\n- The API currently fetches a maximum of 50 comments per analysis.\n- A video is rejected when fewer than 10 comments are fetched.\n- An analysis is rejected when fewer than 5 comments remain after cleaning.\n- The frontend displays a `100+ Comments analysed` statistic, but that claim is not supported by the current backend's 50-comment fetch limit.\n- The cleaner may reduce representation of non-English comments.\n- Topic labels are simple word-frequency heuristics rather than LLM-generated explanations.\n- The impact score is not a validated audience-importance metric.\n- CommentLens performs semantic clustering, not dedicated sentiment analysis.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Limitations and Trade-offs",
+        "headingPath": [
+          "Limitations and Trade-offs"
+        ],
+        "chunkIndex": 11
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commentlens-6b7477cd96b9848e",
+      "text": "## Project Links\n\nThe source repository is https://github.com/shivanginigupta573-dev/CommentLens, and the live project is https://comment-lens-alpha.vercel.app/.",
+      "metadata": {
+        "source": "data/knowledge/projects/commentlens.md",
+        "project": "commentlens",
+        "topic": "CommentLens YouTube comment analysis, NLP pipeline, clustering",
+        "route": "/projects/commentlens",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Project Links",
+        "headingPath": [
+          "Project Links"
+        ],
+        "chunkIndex": 12
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-014cd0a96e795cac",
+      "text": "## Overview\n\nCommonRoom is a campus marketplace that allows students to list items for selling, renting, borrowing, or giving away. The project combines listing discovery with real-time in-app conversations.\n\nShivangini's portfolio lists the role **Full Stack Engineer** for CommonRoom. The project is categorized as **Full Stack**.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Overview",
+        "headingPath": [
+          "Overview"
+        ],
+        "chunkIndex": 0
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-bdd0d3eb96ac0736",
+      "text": "## Problem Being Addressed\n\nThe application provides a campus-oriented place to publish, search, and manage item listings. It also connects prospective buyers or borrowers with listing owners through conversations and messages.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Problem Being Addressed",
+        "headingPath": [
+          "Problem Being Addressed"
+        ],
+        "chunkIndex": 1
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-f3f8b38e19253674",
+      "text": "## Main Features\n\n- Users can create listings and retrieve, edit, or delete their own listings.\n- Listings store a title, description, price, category, listing type, condition, academic programme, year, seller, campus, image URL, and timestamps.\n- Listing discovery supports category filtering, title search, and pagination.\n- Pagination is configured for nine listings per page.\n- Users can favourite listings.\n- Users can view their own listings and their favourite listings.\n- Conversations are associated with listings and include participants and messages.\n- REST endpoints support conversation creation and retrieval and message-history access.\n- Real-time messaging is handled with Django Channels and WebSockets.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Main Features",
+        "headingPath": [
+          "Main Features"
+        ],
+        "chunkIndex": 2
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-d559a73cb935cdb2",
+      "text": "## Technology Stack\n\n- Next.js frontend\n- Django REST Framework backend\n- PostgreSQL database\n- Django Channels\n- WebSockets\n- Cloudinary\n- JSON Web Token (JWT) authentication",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Technology Stack",
+        "headingPath": [
+          "Technology Stack"
+        ],
+        "chunkIndex": 3
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-b5d30325a65c37d8",
+      "text": "## Data Model\n\nA listing includes item and seller-related fields such as title, description, price, category, listing type, condition, academic programme, year, campus, seller, image URL, and timestamps.\n\nConversations are associated with listings. They have participants and messages. Messages belong to the conversation and are persisted to the database.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Data Model",
+        "headingPath": [
+          "Data Model"
+        ],
+        "chunkIndex": 4
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-25f5565d207f72ce",
+      "text": "## Backend Architecture\n\nThe backend uses Django REST Framework for listing, favourite, conversation, and message REST operations. Listing endpoints support category filtering and title search, and listing pages use server-side pagination.\n\nThe favourite-serializer implementation precomputes a set of favourite listing IDs. This avoids adding an extra database query per listing on the listing-list endpoint.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Backend Architecture",
+        "headingPath": [
+          "Backend Architecture"
+        ],
+        "chunkIndex": 5
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-c645b299e08afaae",
+      "text": "## Authentication and Authorisation\n\nThe frontend Axios client attaches JWT access tokens to requests. After a 401 response, it attempts to refresh the access token and retry the request.\n\nThis is implemented token-refresh retry behaviour and may not succeed in every scenario.\n\nFor real-time chat, the WebSocket consumer validates an access JWT and verifies that the connecting user is a participant in the conversation. The server then adds the connection to the relevant conversation channel group.\n\nSome listing endpoints allow anonymous access. Listing modification is restricted to the user's own listings. The implementation does not establish a role-based access-control system.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Authentication and Authorisation",
+        "headingPath": [
+          "Authentication and Authorisation"
+        ],
+        "chunkIndex": 6
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-9b46f546dfcdefde",
+      "text": "## Real-Time Messaging Flow\n\n1. A user connects to the Django Channels WebSocket consumer.\n2. The consumer validates the access JWT.\n3. The consumer verifies that the user is a participant in the requested conversation.\n4. A message is saved to the database.\n5. The message is broadcast to the conversation's channel group.\n6. REST endpoints remain available for conversation retrieval and message history.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Real-Time Messaging Flow",
+        "headingPath": [
+          "Real-Time Messaging Flow"
+        ],
+        "chunkIndex": 7
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-2c145063c974db08",
+      "text": "## Image Upload Flow\n\nListing image uploads use Cloudinary. The listing data stores the resulting image URL rather than a local image file.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Image Upload Flow",
+        "headingPath": [
+          "Image Upload Flow"
+        ],
+        "chunkIndex": 8
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-c94269e1ffb79cfa",
+      "text": "## Performance Considerations\n\nListing-list favourite state is fetched as a precomputed set for the page rather than queried independently for each listing. This is a specific efficiency improvement in that endpoint.\n\nThe production settings inherit the base settings' in-memory Django Channels channel layer. This is not production-scalable across multiple application instances; shared channel infrastructure would be required for that deployment pattern.\n\nThe conversation-list endpoint performs unread-message counts per conversation. It is not valid to claim that every endpoint avoids N+1-style query behaviour.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Performance Considerations",
+        "headingPath": [
+          "Performance Considerations"
+        ],
+        "chunkIndex": 9
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-ffb195482b8ed039",
+      "text": "## Known Limitations\n\n- The implemented channel layer is in-memory and is not sufficient to claim horizontal real-time messaging scalability.\n- The conversation-list unread-count implementation can perform work proportional to the number of conversations returned.\n- JWT refresh is retry-based and may not succeed in every scenario.\n- Not every listing endpoint requires authentication.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Known Limitations",
+        "headingPath": [
+          "Known Limitations"
+        ],
+        "chunkIndex": 10
+      }
+    },
+    {
+      "id": "data-knowledge-projects-commonroom-8cdd26abf8098eab",
+      "text": "## Project Links\n\nThe case study is at `/projects/commonroom`. The source repository is https://github.com/shivanginigupta573-dev/commonroom, and the live project is https://commonroom-five.vercel.app/.",
+      "metadata": {
+        "source": "data/knowledge/projects/commonroom.md",
+        "project": "commonroom",
+        "topic": "CommonRoom campus marketplace, listings, authentication, and real-time chat",
+        "route": "/projects/commonroom",
+        "sourceReferences": [
+          "data/projects.ts",
+          "repository implementation facts"
+        ],
+        "section": "Project Links",
+        "headingPath": [
+          "Project Links"
+        ],
+        "chunkIndex": 11
+      }
+    }
+  ]
+}
