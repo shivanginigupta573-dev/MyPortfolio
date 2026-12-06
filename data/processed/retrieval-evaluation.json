@@ -1,0 +1,28 @@
+
+[
+  {
+    "query": "How does CommonRoom authenticate users on WebSocket connections?",
+    "expectedSource": "data/knowledge/projects/commonroom.md",
+    "expectedSection": "Authentication and Authorisation"
+  },
+  {
+    "query": "What limitations affect CommonRoom's real-time chat scalability?",
+    "expectedSource": "data/knowledge/projects/commonroom.md",
+    "expectedSection": "Known Limitations"
+  },
+  {
+    "query": "How does CommentLens group YouTube comments into topics?",
+    "expectedSource": "data/knowledge/projects/commentlens.md",
+    "expectedSection": "UMAP and HDBSCAN"
+  },
+  {
+    "query": "Which technologies does Shivangini use for full-stack development?",
+    "expectedSource": "data/knowledge/about.md",
+    "expectedSection": "Technical Focus"
+  },
+  {
+    "query": "How are representative comments selected in CommentLens?",
+    "expectedSource": "data/knowledge/projects/commentlens.md",
+    "expectedSection": "Representative Comments"
+  }
+]
