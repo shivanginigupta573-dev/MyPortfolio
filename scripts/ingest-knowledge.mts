@@ -119,6 +119,10 @@ function extractFrontmatter(markdown: string): {
   };
 
   if (!match) {
+    if (/^---(?:[ \t]*\n|$)/.test(normalized)) {
+      throw new Error("Malformed frontmatter: closing delimiter not found.");
+    }
+
     return {
       body: normalized,
       metadata: emptyMetadata,
@@ -128,14 +132,30 @@ function extractFrontmatter(markdown: string): {
   const fields: Record<string, string> = {};
 
   for (const line of match[1].split("\n")) {
+    if (!line.trim()) {
+      continue;
+    }
+
     const colonIndex = line.indexOf(":");
 
-    if (colonIndex === -1) {
-      continue;
+    if (colonIndex <= 0) {
+      throw new Error(`Malformed frontmatter field: ${line}`);
     }
 
     const key = line.slice(0, colonIndex).trim();
     const value = line.slice(colonIndex + 1).trim();
+
+    if (!["topic", "route", "source"].includes(key)) {
+      throw new Error(`Unsupported frontmatter field: ${key}`);
+    }
+
+    if (Object.hasOwn(fields, key)) {
+      throw new Error(`Duplicate frontmatter field: ${key}`);
+    }
+
+    if (!value) {
+      throw new Error(`Frontmatter field "${key}" cannot be empty.`);
+    }
 
     fields[key] = value;
   }
@@ -281,6 +301,19 @@ function splitLongParagraph(
       let wordChunk = "";
 
       for (const word of sentence.split(/\s+/)) {
+        if (word.length > maxChars) {
+          if (wordChunk) {
+            result.push(wordChunk);
+            wordChunk = "";
+          }
+
+          for (let offset = 0; offset < word.length; offset += maxChars) {
+            result.push(word.slice(offset, offset + maxChars));
+          }
+
+          continue;
+        }
+
         if (!wordChunk) {
           wordChunk = word;
         } else if (
@@ -340,10 +373,13 @@ function chunkSection(section: Section): string[] {
     : "";
 
   // Reserve room for the heading in each chunk.
-  const contentBudget = Math.max(
-    200,
-    MAX_CHUNK_CHARS - headingPrefix.length
-  );
+  const contentBudget = MAX_CHUNK_CHARS - headingPrefix.length;
+
+  if (contentBudget < 1) {
+    throw new Error(
+      `Heading hierarchy exceeds the ${MAX_CHUNK_CHARS}-character chunk limit.`
+    );
+  }
 
   // First split by paragraph boundaries.
   const paragraphs = section.body

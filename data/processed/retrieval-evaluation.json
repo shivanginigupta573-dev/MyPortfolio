@@ -2,27 +2,67 @@
 [
   {
     "query": "How does CommonRoom authenticate users on WebSocket connections?",
-    "expectedSource": "data/knowledge/projects/commonroom.md",
-    "expectedSection": "Authentication and Authorisation"
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commonroom.md",
+        "section": "Authentication and Authorisation"
+      },
+      {
+        "source": "data/knowledge/faq.md",
+        "section": "How does CommonRoom's real-time chat work?"
+      }
+    ]
   },
   {
     "query": "What limitations affect CommonRoom's real-time chat scalability?",
-    "expectedSource": "data/knowledge/projects/commonroom.md",
-    "expectedSection": "Known Limitations"
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commonroom.md",
+        "section": "Known Limitations"
+      }
+    ]
   },
   {
     "query": "How does CommentLens group YouTube comments into topics?",
-    "expectedSource": "data/knowledge/projects/commentlens.md",
-    "expectedSection": "UMAP and HDBSCAN"
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commentlens.md",
+        "section": "UMAP and HDBSCAN"
+      },
+      {
+        "source": "data/knowledge/projects/commentlens.md",
+        "section": "End-to-End Processing Pipeline"
+      },
+      {
+        "source": "data/knowledge/faq.md",
+        "section": "How does CommentLens identify discussion themes?"
+      }
+    ]
   },
   {
     "query": "Which technologies does Shivangini use for full-stack development?",
-    "expectedSource": "data/knowledge/about.md",
-    "expectedSection": "Technical Focus"
+    "relevantSections": [
+      {
+        "source": "data/knowledge/about.md",
+        "section": "Technical Focus"
+      },
+      {
+        "source": "data/knowledge/experience.md",
+        "section": "Technologies and Foundations"
+      },
+      {
+        "source": "data/knowledge/faq.md",
+        "section": "Which technologies have been used in these projects?"
+      }
+    ]
   },
   {
     "query": "How are representative comments selected in CommentLens?",
-    "expectedSource": "data/knowledge/projects/commentlens.md",
-    "expectedSection": "Representative Comments"
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commentlens.md",
+        "section": "Representative Comments"
+      }
+    ]
   }
 ]

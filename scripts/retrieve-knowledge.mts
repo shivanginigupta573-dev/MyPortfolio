@@ -1,6 +1,7 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 type KnowledgeChunk = {
   id: string;
@@ -11,8 +12,8 @@ type KnowledgeChunk = {
     headingPath: string[];
     project: string | null;
     chunkIndex: number;
-    topic: string;
-    route: string;
+    topic: string | null;
+    route: string | null;
     sourceReferences: string[];
   };
 };
@@ -42,7 +43,7 @@ function tokenize(text: string): string[] {
   return normalized.match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
-function buildIndex(chunks: KnowledgeChunk[]): IndexedDocument[] {
+export function buildIndex(chunks: KnowledgeChunk[]): IndexedDocument[] {
   return chunks.map((chunk) => {
     const tokens = tokenize(chunk.text);
     const termFrequencies = new Map<string, number>();
@@ -119,11 +120,15 @@ function calculateBM25(
   return score;
 }
 
-function retrieve(
+export function retrieve(
   query: string,
   documents: IndexedDocument[],
   topK = DEFAULT_TOP_K,
 ): SearchResult[] {
+  if (!Number.isInteger(topK) || topK < 0) {
+    throw new Error("topK must be a non-negative integer");
+  }
+
   const queryTokens = tokenize(query);
 
   if (queryTokens.length === 0 || documents.length === 0) {
@@ -217,7 +222,12 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((error: unknown) => {
-  console.error("Retrieval failed:", error);
-  process.exitCode = 1;
-});
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
+  main().catch((error: unknown) => {
+    console.error("Retrieval failed:", error);
+    process.exitCode = 1;
+  });
+}
