@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/ask": ["./data/processed/embeddings.json"],
+  },
   async headers() {
     return [
       {
