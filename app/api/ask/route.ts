@@ -222,6 +222,30 @@ function getProviderStatus(error: unknown): number | undefined {
   return undefined;
 }
 
+function isDailyFreeTierQuotaError(error: unknown): boolean {
+  if (getProviderStatus(error) !== 429) {
+    return false;
+  }
+
+  let message = "";
+
+  if (error instanceof Error) {
+    message = error.message;
+  } else if (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof error.message === "string"
+  ) {
+    message = error.message;
+  }
+
+  return (
+    /free[\s_-]*tier/i.test(message) &&
+    /20\s+requests?\s+per\s+day/i.test(message)
+  );
+}
+
 function getProviderHttpStatus(error: unknown): number | undefined {
   if (
     typeof error === "object" &&
@@ -647,6 +671,16 @@ ${question}`;
       [prompt, context, question]
     );
     const status = getProviderStatus(error);
+    if (isDailyFreeTierQuotaError(error)) {
+      return jsonResponse(
+        {
+          error:
+            "Shivbot has reached its shared free-tier limit of 20 answer generations per day. This limit is shared across visitors and resets at midnight Pacific Time (PT). Please come back after the reset!",
+        },
+        429
+      );
+    }
+
     if (status === 429) {
       return jsonResponse(
         { error: "The answer service is temporarily busy. Please try again shortly." },

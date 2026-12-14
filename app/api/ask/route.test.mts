@@ -463,6 +463,10 @@ test("returns a generic Gemini API failure", async () => {
   );
   const result = await readJson(response);
   assert.equal(result.status, 502);
+  assert.equal(
+    result.body.error,
+    "Unable to generate an answer."
+  );
   assert.doesNotMatch(JSON.stringify(result.body), /raw provider|secret/);
 });
 
@@ -481,13 +485,47 @@ test("returns a sanitized rate-limit response", async () => {
   );
   const result = await readJson(response);
   assert.equal(result.status, 429);
+  assert.equal(
+    result.body.error,
+    "The answer service is temporarily busy. Please try again shortly."
+  );
   assert.doesNotMatch(JSON.stringify(result.body), /provider|detail/);
+});
+
+test("returns the daily Free Tier quota message for answer generation", async () => {
+  const deps = makeDependencies({
+    createClient: () =>
+      mockClient(async () => {
+        throw Object.assign(
+          new Error(
+            "429 Rate limit exceeded for model gemini-4-hydrogen (limit: 20 requests per day on Free Tier)."
+          ),
+          { status: 429 }
+        );
+      }),
+  });
+  const response = await handleAsk(
+    makeRequest({ question: "What does Shivangini study?" }),
+    deps
+  );
+  const result = await readJson(response);
+  assert.equal(result.status, 429);
+  assert.equal(
+    result.body.error,
+    "Shivbot has reached its shared free-tier limit of 20 answer generations per day. This limit is shared across visitors and resets at midnight Pacific Time (PT). Please come back after the reset!"
+  );
+  assert.doesNotMatch(
+    JSON.stringify(result.body),
+    /gemini-4-hydrogen|raw provider|rate limit exceeded/i
+  );
 });
 
 test("handles query-embedding rate limits separately", async () => {
   const deps = makeDependencies({
     embedQuery: async () => {
-      throw Object.assign(new Error("sensitive provider detail"), {
+      throw Object.assign(new Error(
+        "429 Rate limit exceeded for model gemini-embedding-001 (limit: 20 requests per day on Free Tier)."
+      ), {
         status: 429,
       });
     },
@@ -496,7 +534,12 @@ test("handles query-embedding rate limits separately", async () => {
     makeRequest({ question: "What does Shivangini study?" }),
     deps
   );
-  assert.equal((await readJson(response)).status, 429);
+  const result = await readJson(response);
+  assert.equal(result.status, 429);
+  assert.equal(
+    result.body.error,
+    "The answer service is temporarily busy. Please try again shortly."
+  );
 });
 
 test("coalesces concurrent initial embedding-cache loads", async () => {
