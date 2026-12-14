@@ -1,0 +1,127 @@
+[
+  {
+    "query": "How does CommonRoom authenticate users on WebSocket connections?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commonroom.md",
+        "section": "Authentication and Authorisation"
+      }
+    ]
+  },
+  {
+    "query": "What limitations affect CommonRoom's real-time chat scalability?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commonroom.md",
+        "section": "Known Limitations"
+      }
+    ]
+  },
+  {
+    "query": "How does CommentLens group YouTube comments into topics?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commentlens.md",
+        "section": "UMAP and HDBSCAN"
+      }
+    ]
+  },
+  {
+    "query": "Which technologies does Shivangini use for full-stack development?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/about.md",
+        "section": "Technical Focus"
+      }
+    ]
+  },
+  {
+    "query": "How are representative comments selected in CommentLens?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commentlens.md",
+        "section": "Representative Comments"
+      }
+    ]
+  },
+  {
+    "query": "What does Shivangini study?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/about.md",
+        "section": "Profile"
+      }
+    ]
+  },
+  {
+    "query": "Does CommentLens perform sentiment analysis?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/faq.md",
+        "section": "Does CommentLens perform sentiment analysis?"
+      }
+    ]
+  },
+  {
+    "query": "What backend technologies does CommonRoom use?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commonroom.md",
+        "section": "Technology Stack"
+      }
+    ]
+  },
+  {
+    "query": "What is the source repository for CommonRoom?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/projects/commonroom.md",
+        "section": "Project Links"
+      }
+    ]
+  },
+  {
+    "query": "What salary does Shivangini receive?",
+    "answerable": false,
+    "relevantSections": []
+  },
+  {
+    "query": "Which company did she work for in 2024?",
+    "answerable": false,
+    "relevantSections": []
+  },
+  {
+    "query": "What is the exact number of her GitHub contributions?",
+    "answerable": false,
+    "relevantSections": []
+  },
+  {
+    "query": "Does CommentLens have a mobile application?",
+    "answerable": false,
+    "relevantSections": []
+  },
+  {
+    "query": "What is the weather in Durgapur today?",
+    "answerable": false,
+    "relevantSections": []
+  },
+  {
+    "query": "What is her current job availability?",
+    "answerable": true,
+    "relevantSections": [
+      {
+        "source": "data/knowledge/faq.md",
+        "section": "What kinds of roles or work interest her?"
+      }
+    ]
+  }
+]

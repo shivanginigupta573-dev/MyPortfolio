@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test app/api/ask/route.test.mts"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "clsx": "^2.1.1",
     "lottie-react": "^3.1.2",
     "lucide-react": "^1.52.0",

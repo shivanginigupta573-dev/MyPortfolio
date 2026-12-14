@@ -1,26 +1,9 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
-import { Sparkles, Bot, ArrowRight, MessageSquare, Code2 } from "lucide-react";
-import Link from "next/link";
-import { siteConfig } from "@/data/site";
-
-function suggestedPrompts(firstName: string) {
-  return [
-    "What is CommonRoom's architecture stack?",
-    "How does Swarm Grid handle concurrency?",
-    "Explain CommentLens NLP pipeline.",
-    `What are ${firstName}'s key engineering principles?`,
-  ];
-}
+import { Sparkles, Bot, ArrowRight, MessageSquare, Code2, GitBranch } from "lucide-react";
 
 export function AssistantPreview() {
-  const firstName = siteConfig.name.split(" ")[0] ?? siteConfig.name;
-  const prompts = suggestedPrompts(firstName);
-  const [selectedPrompt, setSelectedPrompt] = useState(prompts[0]);
-
   return (
     <section className="relative py-16 md:py-24 border-t border-sky/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -49,7 +32,7 @@ export function AssistantPreview() {
 
             {/* Right Teaser Demo Box */}
             <div className="lg:col-span-6">
-              <div className="rounded-xl border border-sky/40 bg-canvas p-5 shadow-sm space-y-4">
+              <div className="rounded-xl border border-sky/40 bg-canvas p-5 shadow-sm">
                 <div className="flex items-center justify-between border-b border-sky/20 pb-3 font-sans text-xs">
                   <div className="flex items-center gap-2 text-brand font-bold">
                     <Bot className="h-4 w-4" />
@@ -60,42 +43,47 @@ export function AssistantPreview() {
                   </span>
                 </div>
 
-                {/* Sample Prompt Selector */}
-                <div className="space-y-2">
-                  <div className="text-xs font-sans text-ink/70">// Try sample queries:</div>
-                  <div className="flex flex-wrap gap-2">
-                    {prompts.map((prompt) => (
-                      <button
-                        key={prompt}
-                        onClick={() => setSelectedPrompt(prompt)}
-                        className={`rounded-md px-3 py-1.5 font-sans text-xs text-left transition-all ${
-                          selectedPrompt === prompt
-                            ? "bg-brand text-canvas font-medium shadow-sm"
-                            : "bg-ice/70 text-ink hover:bg-ice border border-sky/30"
-                        }`}
-                      >
-                        {prompt}
-                      </button>
-                    ))}
+                <div className="mt-4 space-y-2.5">
+                  <div className="mb-3 flex items-center gap-2 text-xs font-sans text-ink/70">
+                    <MessageSquare className="h-3.5 w-3.5 text-brand" />
+                    <span>Visitors can ask about</span>
                   </div>
-                </div>
 
-                {/* Simulated Assistant Answer Box */}
-                <div className="rounded-lg bg-ice/40 p-4 border border-sky/30 font-sans text-xs text-ink/90 space-y-2">
-                  <div className="flex items-center gap-1.5 text-brand font-bold text-[11px]">
-                    <MessageSquare className="h-3.5 w-3.5" />
-                    <span>Query: {selectedPrompt}</span>
+                  <div className="flex items-start gap-3 rounded-lg border border-sky/30 bg-ice/40 p-3.5">
+                    <div className="mt-0.5 rounded-md border border-sky/30 bg-canvas p-2 text-brand">
+                      <Code2 className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-sans text-xs font-bold text-ink">Projects & architecture</p>
+                      <p className="mt-1 font-sans text-[11px] leading-relaxed text-ink/70">
+                        Technical stacks, project features, and system design
+                      </p>
+                    </div>
                   </div>
-                  <p className="font-sans text-xs text-ink/80 leading-relaxed border-t border-sky/20 pt-2">
-                    {selectedPrompt.includes("CommonRoom") &&
-                      "CommonRoom is a real-time collaborative workspace. The frontend is built on Next.js, connecting via WebSockets to Django REST Framework backend with PostgreSQL persistence."}
-                    {selectedPrompt.includes("Swarm Grid") &&
-                      "Swarm Grid uses Python's multiprocessing module to distribute multi-agent exploration tasks across independent process pools with shared memory synchronization."}
-                    {selectedPrompt.includes("CommentLens") &&
-                      "CommentLens runs a Python NLP pipeline (tokenization, TF-IDF, clustering) serving dynamic REST APIs consumed by a React data-viz dashboard."}
-                    {selectedPrompt.includes("principles") &&
-                      "Focus on contract stability, deep system understanding ('underneath the button'), zero dynamic type errors, and minimalist dependencies."}
-                  </p>
+
+                  <div className="flex items-start gap-3 rounded-lg border border-sky/30 bg-ice/40 p-3.5">
+                    <div className="mt-0.5 rounded-md border border-sky/30 bg-canvas p-2 text-brand">
+                      <Bot className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-sans text-xs font-bold text-ink">Skills & experience</p>
+                      <p className="mt-1 font-sans text-[11px] leading-relaxed text-ink/70">
+                        Technical skills, foundations, and engineering experience
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 rounded-lg border border-sky/30 bg-ice/40 p-3.5">
+                    <div className="mt-0.5 rounded-md border border-sky/30 bg-canvas p-2 text-brand">
+                      <GitBranch className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-sans text-xs font-bold text-ink">Open-source work</p>
+                      <p className="mt-1 font-sans text-[11px] leading-relaxed text-ink/70">
+                        Open-source experience and community contributions
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
