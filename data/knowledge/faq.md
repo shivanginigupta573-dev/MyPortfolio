@@ -66,7 +66,7 @@ CommentLens applies comment cleaning, sentence embeddings, UMAP, HDBSCAN, repres
 
 ## Does she have open-source experience?
 
-The portfolio says she contributes to open-source software, including Wagtail CMS and community tooling. It does not provide verified contribution records or metrics.
+Verified merged contributions include BakeryDemo pull requests #645 and #660, as well as Wagtail GSoC pull request #222. Issue reports and unmerged work are separate and should not be described as merged contributions.
 
 ## How can a recruiter contact her?
 

@@ -12,7 +12,13 @@ The experience entry lists work with Next.js, React, Django REST Framework, Pyth
 
 ## Open-Source Contributions
 
-The portfolio identifies contributions to open-source software, including Wagtail CMS and community tooling. No specific contribution dates, issue numbers, repository links, or merged changes are listed in the portfolio data.
+The following pull requests were merged:
+
+- Wagtail BakeryDemo pull request #645
+- Wagtail BakeryDemo pull request #660
+- Wagtail GSoC pull request #222
+
+Issue reports and unmerged work should be kept separate from the merged contributions above. Pull request #231 should not be described as merged.
 
 ## Technologies and Foundations
 

@@ -40,7 +40,7 @@ Personal portfolio site built with [Next.js](https://nextjs.org/) (App Router), 
 
 Public site content lives in `.env.local` (see `.env.example`). Use the `NEXT_PUBLIC_` prefix for values used in the UI.
 
-Server-only secrets (for example `OPENAI_API_KEY` for a future portfolio assistant) belong in `.env.local` **without** the `NEXT_PUBLIC_` prefix.
+Server-only secrets (for example `GEMINI_API_KEY` for the Shivbot portfolio assistant) belong in `.env.local` **without** the `NEXT_PUBLIC_` prefix.
 
 ## Project structure
 

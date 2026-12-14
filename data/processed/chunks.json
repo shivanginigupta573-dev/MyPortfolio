@@ -118,8 +118,8 @@
       }
     },
     {
-      "id": "data-knowledge-experience-61d98d15b5b658fb",
-      "text": "## Open-Source Contributions\n\nThe portfolio identifies contributions to open-source software, including Wagtail CMS and community tooling. No specific contribution dates, issue numbers, repository links, or merged changes are listed in the portfolio data.",
+      "id": "data-knowledge-experience-7aa7ef1d0802506c",
+      "text": "## Open-Source Contributions\n\nThe following pull requests were merged:\n\n- Wagtail BakeryDemo pull request #645\n- Wagtail BakeryDemo pull request #660\n- Wagtail GSoC pull request #222\n\nIssue reports and unmerged work should be kept separate from the merged contributions above. Pull request #231 should not be described as merged.",
       "metadata": {
         "source": "data/knowledge/experience.md",
         "project": null,
@@ -448,8 +448,8 @@
       }
     },
     {
-      "id": "data-knowledge-faq-6cfdf7766c5a2e18",
-      "text": "## Does she have open-source experience?\n\nThe portfolio says she contributes to open-source software, including Wagtail CMS and community tooling. It does not provide verified contribution records or metrics.",
+      "id": "data-knowledge-faq-dd8f7a0c5b3d5da9",
+      "text": "## Does she have open-source experience?\n\nVerified merged contributions include BakeryDemo pull requests #645 and #660, as well as Wagtail GSoC pull request #222. Issue reports and unmerged work are separate and should not be described as merged contributions.",
       "metadata": {
         "source": "data/knowledge/faq.md",
         "project": null,

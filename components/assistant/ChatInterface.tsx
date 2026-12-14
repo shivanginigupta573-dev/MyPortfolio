@@ -3,11 +3,19 @@
 import React, { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUp, Bot, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
+
+type SourceReference = {
+  section: string;
+  route: string;
+};
 
 type ChatMessage = {
   id: string;
-  role: "user";
+  role: "user" | "assistant";
   content: string;
+  sources?: SourceReference[];
+  isError?: boolean;
 };
 
 type MascotMood = "idle" | "curious" | "happy";
@@ -145,6 +153,8 @@ function ShivbotMascot({ mood }: { mood: MascotMood }) {
 export function ChatInterface() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
+  const [isPending, setIsPending] = useState(false);
+  const pendingRef = useRef(false);
   const reduceMotion = useReducedMotion();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const mascotMood: MascotMood = input.trim()
@@ -158,19 +168,173 @@ export function ChatInterface() {
       behavior: reduceMotion ? "auto" : "smooth",
       block: "nearest",
     });
-  }, [messages, reduceMotion]);
+  }, [messages, isPending, reduceMotion]);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function createMessageId(prefix: "user" | "assistant"): string {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+      return `${prefix}-${crypto.randomUUID()}`;
+    }
+
+    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  }
+
+  function isRecord(value: unknown): value is Record<string, unknown> {
+    return (
+      typeof value === "object" &&
+      value !== null &&
+      !Array.isArray(value)
+    );
+  }
+
+  function isValidSource(value: unknown): value is SourceReference {
+    if (!isRecord(value)) return false;
+
+    if (
+      typeof value.section !== "string" ||
+      !value.section.trim() ||
+      typeof value.route !== "string"
+    ) {
+      return false;
+    }
+
+    const route = value.route.trim();
+    return (
+      route.startsWith("/") &&
+      !route.startsWith("//") &&
+      !route.includes("\\")
+    );
+  }
+
+  function validateSuccessResponse(value: unknown):
+    | { answer: string; sources: SourceReference[] }
+    | null {
+    if (!isRecord(value)) return null;
+
+    if (
+      typeof value.answer !== "string" ||
+      !value.answer.trim() ||
+      !Array.isArray(value.sources)
+    ) {
+      return null;
+    }
+
+    const deduplicated = new Map<string, SourceReference>();
+
+    for (const source of value.sources) {
+      if (!isValidSource(source)) continue;
+
+      const validatedSource: SourceReference = {
+        section: source.section.trim(),
+        route: source.route.trim(),
+      };
+      const key = `${validatedSource.section}\u0000${validatedSource.route}`;
+
+      if (!deduplicated.has(key)) {
+        deduplicated.set(key, validatedSource);
+      }
+    }
+
+    return {
+      answer: value.answer.trim(),
+      sources: Array.from(deduplicated.values()),
+    };
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const question = input.trim();
 
-    if (!question) return;
+    if (!question || pendingRef.current) return;
 
+    pendingRef.current = true;
+    setIsPending(true);
     setMessages((current) => [
       ...current,
-      { id: `${Date.now()}-${current.length}`, role: "user", content: question },
+      {
+        id: createMessageId("user"),
+        role: "user",
+        content: question,
+      },
     ]);
     setInput("");
+
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ question }),
+      });
+
+      let responseBody: unknown;
+
+      try {
+        responseBody = await response.json();
+      } catch {
+        throw new Error("Invalid response");
+      }
+
+      if (!response.ok) {
+        const errorMessage =
+          isRecord(responseBody) &&
+          typeof responseBody.error === "string" &&
+          responseBody.error.trim()
+            ? responseBody.error.trim()
+            : "Shivbot could not respond. Please try again.";
+
+        setMessages((current) => [
+          ...current,
+          {
+            id: createMessageId("assistant"),
+            role: "assistant",
+            content: errorMessage,
+            isError: true,
+          },
+        ]);
+        return;
+      }
+
+      const success = validateSuccessResponse(responseBody);
+
+      if (!success) {
+        setMessages((current) => [
+          ...current,
+          {
+            id: createMessageId("assistant"),
+            role: "assistant",
+            content:
+              "Shivbot returned an invalid response. Please try again.",
+            isError: true,
+          },
+        ]);
+        return;
+      }
+
+      setMessages((current) => [
+        ...current,
+        {
+          id: createMessageId("assistant"),
+          role: "assistant",
+          content: success.answer,
+          sources: success.sources,
+        },
+      ]);
+    } catch {
+      setMessages((current) => [
+        ...current,
+        {
+          id: createMessageId("assistant"),
+          role: "assistant",
+          content:
+            "Shivbot could not connect. Please check your connection and try again.",
+          isError: true,
+        },
+      ]);
+    } finally {
+      pendingRef.current = false;
+      setIsPending(false);
+    }
   }
 
   return (
@@ -226,6 +390,7 @@ export function ChatInterface() {
                       key={question}
                       type="button"
                       onClick={() => setInput(question)}
+                      disabled={isPending}
                       className="rounded-full border border-sky/45 bg-white/90 px-3.5 py-2 font-sans text-xs text-ink transition-colors hover:border-brand/60 hover:bg-ice/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 dark:border-sky/30 dark:bg-dark-bg/80 dark:text-dark-text dark:hover:bg-[#1A3454] sm:text-sm"
                     >
                       {question}
@@ -235,34 +400,69 @@ export function ChatInterface() {
               </div>
             ) : (
               <div className="mx-auto max-w-3xl space-y-4">
-                {messages.map((message) => (
-                  <div key={message.id} className="flex justify-end">
-                    <div className="max-w-[90%] rounded-2xl rounded-br-md bg-brand px-4 py-3 text-white shadow-sm dark:bg-[#245B94] sm:max-w-[82%]">
-                      <p className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
-                        {message.content}
-                      </p>
+                {messages.map((message) =>
+                  message.role === "user" ? (
+                    <div key={message.id} className="flex justify-end">
+                      <div className="max-w-[90%] rounded-2xl rounded-br-md bg-brand px-4 py-3 text-white shadow-sm dark:bg-[#245B94] sm:max-w-[82%]">
+                        <p className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
+                          {message.content}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ) : (
+                    <div key={message.id} className="flex justify-start">
+                      <div
+                        role={message.isError ? "alert" : undefined}
+                        className="max-w-[94%] rounded-2xl rounded-bl-md border border-sky/35 bg-ice/65 px-4 py-3 text-ink dark:border-sky/25 dark:bg-dark-bg/80 dark:text-dark-text sm:max-w-[82%]"
+                      >
+                        <div className="mb-1.5 flex items-center gap-2 font-sans text-xs font-semibold text-brand dark:text-[#90CAF9]">
+                          <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Shivbot</span>
+                        </div>
+                        <p className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
+                          {message.content}
+                        </p>
+                        {message.sources && message.sources.length > 0 && (
+                          <div className="mt-3 border-t border-sky/25 pt-2 dark:border-sky/20">
+                            <p className="font-sans text-xs font-semibold text-ink/75 dark:text-dark-muted">
+                              Sources
+                            </p>
+                            <ul className="mt-1.5 space-y-1">
+                              {message.sources.map((source) => (
+                                <li key={`${source.section}\u0000${source.route}`}>
+                                  {source.route === "/ask" ? (
+                                    <span className="font-sans text-xs text-ink/75 dark:text-dark-muted">
+                                      {source.section}
+                                    </span>
+                                  ) : (
+                                    <Link
+                                      href={source.route}
+                                      className="font-sans text-xs text-brand underline decoration-brand/30 underline-offset-2 transition-colors hover:text-ink hover:decoration-brand/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 dark:text-[#90CAF9] dark:hover:text-white"
+                                    >
+                                      {source.section}
+                                    </Link>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )
+                )}
 
-                <div className="flex justify-start">
-                  <div
-                    role="status"
-                    className="max-w-[94%] rounded-2xl rounded-bl-md border border-sky/35 bg-ice/65 px-4 py-3 text-ink dark:border-sky/25 dark:bg-dark-bg/80 dark:text-dark-text sm:max-w-[82%]"
-                  >
-                    <div className="mb-1.5 flex items-center gap-2 font-sans text-xs font-semibold text-brand dark:text-[#90CAF9]">
-                      <Bot className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Shivbot preview</span>
+                {isPending && (
+                  <div className="flex justify-start">
+                    <div
+                      role="status"
+                      className="flex max-w-[94%] items-center gap-2 rounded-2xl rounded-bl-md border border-sky/35 bg-ice/65 px-4 py-3 font-sans text-sm text-ink dark:border-sky/25 dark:bg-dark-bg/80 dark:text-dark-text sm:max-w-[82%]"
+                    >
+                      <Bot className="h-4 w-4 text-brand dark:text-[#90CAF9]" aria-hidden="true" />
+                      <span>Shivbot is thinking...</span>
                     </div>
-                    <p className="font-sans text-sm leading-relaxed">
-                      Your question is shown here, but answer generation is not
-                      connected yet. No response has been generated.
-                    </p>
-                    <p className="mt-2 border-t border-sky/25 pt-2 font-sans text-xs text-ink/65 dark:border-sky/20 dark:text-dark-muted">
-                      Source references will appear when retrieval is connected.
-                    </p>
                   </div>
-                </div>
+                )}
                 <div ref={messagesEndRef} />
               </div>
             )}
@@ -281,12 +481,14 @@ export function ChatInterface() {
                 type="text"
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
+                maxLength={500}
+                disabled={isPending}
                 placeholder="Write a question to Shivbot..."
                 className="min-w-0 flex-1 rounded-full border border-sky/45 bg-white px-4 py-3 font-sans text-sm text-ink shadow-sm outline-none placeholder:text-ink/45 focus:border-brand/70 focus:ring-2 focus:ring-brand/15 dark:border-sky/25 dark:bg-dark-surface dark:text-dark-text dark:placeholder:text-dark-muted/70"
               />
               <button
                 type="submit"
-                disabled={!input.trim()}
+                disabled={!input.trim() || isPending}
                 aria-label="Send question"
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-sm transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#245B94] dark:hover:bg-[#2C6EAC] dark:focus-visible:ring-offset-dark-bg"
               >

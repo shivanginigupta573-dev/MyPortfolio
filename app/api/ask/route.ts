@@ -42,7 +42,7 @@ const EMBEDDINGS_PATH = path.join(
 
 const REQUEST_BODY_LIMIT_BYTES = 16 * 1024;
 const GEMINI_TIMEOUT_MS = 20_000;
-const MAX_OUTPUT_TOKENS = 500;
+const MAX_OUTPUT_TOKENS = 32768;
 const ANSWER_MODEL = "gemini-4-hydrogen";
 
 const SYSTEM_INSTRUCTION = `You are Shivbot, the portfolio assistant.
@@ -222,11 +222,70 @@ function getProviderStatus(error: unknown): number | undefined {
   return undefined;
 }
 
+type GeneratedAnswerValidationFailure =
+  | "missing_output_text"
+  | "invalid_json"
+  | "invalid_object"
+  | "missing_answer"
+  | "invalid_answerable"
+  | "invalid_referencedChunkIds";
+
+function getGeneratedAnswerValidationFailure(
+  outputText: string | undefined
+): GeneratedAnswerValidationFailure | null {
+  if (typeof outputText !== "string" || outputText.trim().length === 0) {
+    return "missing_output_text";
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(outputText);
+  } catch {
+    return "invalid_json";
+  }
+
+  if (
+    typeof parsed !== "object" ||
+    parsed === null ||
+    Array.isArray(parsed)
+  ) {
+    return "invalid_object";
+  }
+
+  const value = parsed as Record<string, unknown>;
+
+  if (
+    typeof value.answer !== "string" ||
+    value.answer.trim().length === 0
+  ) {
+    return "missing_answer";
+  }
+
+  if (typeof value.answerable !== "boolean") {
+    return "invalid_answerable";
+  }
+
+  if (
+    !Array.isArray(value.referencedChunkIds) ||
+    !value.referencedChunkIds.every(
+      (chunkId) => typeof chunkId === "string"
+    )
+  ) {
+    return "invalid_referencedChunkIds";
+  }
+
+  return null;
+}
+
 function parseGeneratedAnswer(
   outputText: string | undefined,
   retrievedChunkIds: Set<string>
 ): GeneratedAnswer | null {
-  if (!outputText) {
+  if (getGeneratedAnswerValidationFailure(outputText) !== null) {
+    return null;
+  }
+
+  if (typeof outputText !== "string") {
     return null;
   }
 
@@ -424,7 +483,7 @@ ${question}`;
       input: prompt,
       system_instruction: SYSTEM_INSTRUCTION,
       generation_config: {
-        temperature: 0.2,
+        thinking_level: "low",
         max_output_tokens: MAX_OUTPUT_TOKENS,
       },
       response_format: {
