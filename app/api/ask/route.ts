@@ -45,6 +45,11 @@ const GEMINI_TIMEOUT_MS = 20_000;
 const MAX_OUTPUT_TOKENS = 32768;
 const ANSWER_MODEL = "gemini-4-hydrogen";
 
+const DAILY_QUOTA_MESSAGE_ANSWER_GENERATION =
+  "Shivbot has reached its shared free-tier limit of 20 answer generations per day. This limit is shared across visitors and resets at midnight Pacific Time (PT). Please come back after the reset!";
+const DAILY_QUOTA_MESSAGE_QUERY_EMBEDDING =
+  "Shivbot has reached its shared free-tier daily usage limit. This limit is shared across visitors and resets at midnight Pacific Time (PT). Please come back after the reset!";
+
 const SYSTEM_INSTRUCTION = `You are Shivbot, the portfolio assistant.
 
 Rules:
@@ -553,6 +558,10 @@ export async function handleAsk(
   } catch (error) {
     logGeminiProviderFailure("query_embedding", error, apiKey, [question]);
     const status = getProviderStatus(error);
+    if (isDailyFreeTierQuotaError(error)) {
+      return jsonResponse({ error: DAILY_QUOTA_MESSAGE_QUERY_EMBEDDING }, 429);
+    }
+
     if (status === 429) {
       return jsonResponse(
         { error: "The answer service is temporarily busy. Please try again shortly." },
@@ -672,13 +681,7 @@ ${question}`;
     );
     const status = getProviderStatus(error);
     if (isDailyFreeTierQuotaError(error)) {
-      return jsonResponse(
-        {
-          error:
-            "Shivbot has reached its shared free-tier limit of 20 answer generations per day. This limit is shared across visitors and resets at midnight Pacific Time (PT). Please come back after the reset!",
-        },
-        429
-      );
+      return jsonResponse({ error: DAILY_QUOTA_MESSAGE_ANSWER_GENERATION }, 429);
     }
 
     if (status === 429) {
