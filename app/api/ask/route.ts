@@ -45,6 +45,11 @@ const GEMINI_TIMEOUT_MS = 20_000;
 const MAX_OUTPUT_TOKENS = 32768;
 const ANSWER_MODEL = "gemini-4-hydrogen";
 
+const DAILY_QUOTA_MESSAGE_ANSWER_GENERATION =
+  "Shivbot has reached its shared free-tier limit of 20 answer generations per day. This limit is shared across visitors and resets at midnight Pacific Time (PT). Please come back after the reset!";
+const DAILY_QUOTA_MESSAGE_QUERY_EMBEDDING =
+  "Shivbot has reached its shared free-tier daily usage limit. This limit is shared across visitors and resets at midnight Pacific Time (PT). Please come back after the reset!";
+
 const SYSTEM_INSTRUCTION = `You are Shivbot, the portfolio assistant.
 
 Rules:
@@ -220,6 +225,126 @@ function getProviderStatus(error: unknown): number | undefined {
   }
 
   return undefined;
+}
+
+function isDailyFreeTierQuotaError(error: unknown): boolean {
+  if (getProviderStatus(error) !== 429) {
+    return false;
+  }
+
+  let message = "";
+
+  if (error instanceof Error) {
+    message = error.message;
+  } else if (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof error.message === "string"
+  ) {
+    message = error.message;
+  }
+
+  return (
+    /free[\s_-]*tier/i.test(message) &&
+    /20\s+requests?\s+per\s+day/i.test(message)
+  );
+}
+
+function getProviderHttpStatus(error: unknown): number | undefined {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "status" in error &&
+    typeof error.status === "number"
+  ) {
+    return error.status;
+  }
+
+  return undefined;
+}
+
+function getProviderErrorCode(error: unknown): string | number | undefined {
+  if (typeof error !== "object" || error === null) {
+    return undefined;
+  }
+
+  if ("code" in error) {
+    if (typeof error.code === "string" || typeof error.code === "number") {
+      return error.code;
+    }
+  }
+
+  return undefined;
+}
+
+function sanitizeProviderErrorMessage(
+  error: unknown,
+  apiKey: string,
+  sensitiveValues: string[] = []
+): string {
+  let message: string;
+
+  if (error instanceof Error) {
+    message = error.message;
+  } else if (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof error.message === "string"
+  ) {
+    message = error.message;
+  } else {
+    message = "";
+  }
+
+  let sanitized = message;
+  sanitized = sanitized.replaceAll(apiKey, "[REDACTED]");
+  for (const sensitiveValue of sensitiveValues) {
+    if (sensitiveValue) {
+      sanitized = sanitized.replaceAll(sensitiveValue, "[REDACTED]");
+    }
+  }
+
+  sanitized = sanitized
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return sanitized.slice(0, 300);
+}
+
+function logGeminiProviderFailure(
+  phase: "query_embedding" | "answer_generation",
+  error: unknown,
+  apiKey: string,
+  sensitiveValues: string[] = []
+): void {
+  const errorName =
+    typeof error === "object" &&
+    error !== null &&
+    "name" in error &&
+    typeof error.name === "string"
+      ? error.name
+      : error instanceof Error
+        ? error.name
+        : "UnknownError";
+
+  console.error("[Shivbot] Gemini provider failure", {
+    phase,
+    errorName: sanitizeProviderErrorMessage(
+      { message: errorName },
+      apiKey,
+      sensitiveValues
+    ),
+    providerHttpStatus: getProviderHttpStatus(error),
+    providerErrorCode: sanitizeProviderErrorMessage(
+      { message: String(getProviderErrorCode(error) ?? "") },
+      apiKey,
+      sensitiveValues
+    ) || undefined,
+    message: sanitizeProviderErrorMessage(error, apiKey, sensitiveValues),
+  });
 }
 
 type GeneratedAnswerValidationFailure =
@@ -431,7 +556,12 @@ export async function handleAsk(
     queryVector = await dependencies.embedQuery(ai, question);
     results = dependencies.searchKnowledge(queryVector, embeddingFile.chunks, 5);
   } catch (error) {
+    logGeminiProviderFailure("query_embedding", error, apiKey, [question]);
     const status = getProviderStatus(error);
+    if (isDailyFreeTierQuotaError(error)) {
+      return jsonResponse({ error: DAILY_QUOTA_MESSAGE_QUERY_EMBEDDING }, 429);
+    }
+
     if (status === 429) {
       return jsonResponse(
         { error: "The answer service is temporarily busy. Please try again shortly." },
@@ -543,7 +673,17 @@ ${question}`;
       sources,
     });
   } catch (error) {
+    logGeminiProviderFailure(
+      "answer_generation",
+      error,
+      apiKey,
+      [prompt, context, question]
+    );
     const status = getProviderStatus(error);
+    if (isDailyFreeTierQuotaError(error)) {
+      return jsonResponse({ error: DAILY_QUOTA_MESSAGE_ANSWER_GENERATION }, 429);
+    }
+
     if (status === 429) {
       return jsonResponse(
         { error: "The answer service is temporarily busy. Please try again shortly." },
